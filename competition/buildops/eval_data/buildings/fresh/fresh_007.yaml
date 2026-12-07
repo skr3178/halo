@@ -1,0 +1,25 @@
+name: fresh_007
+seed: 400007
+floor_plan:
+  width: 210
+  height: 165
+  num_floors: 3
+  min_room_size: 36
+  max_room_size: 51
+  building_shape: composite
+  shape_ratio: 0.33
+  composite_coverage: 0.7091
+  composite_style: architectural
+ahu:
+  num_ahus: 3
+  max_zones_per_ahu: 10
+construction: light_steel_frame
+setpoint_schedule:
+  morning_start_hour: 8
+  evening_start_hour: 18
+  heating_setpoint_day: 294.0
+  cooling_setpoint_day: 298.0
+  heating_setpoint_night: 287.0
+  cooling_setpoint_night: 300.0
+simulation:
+  occupants_per_zone: 3

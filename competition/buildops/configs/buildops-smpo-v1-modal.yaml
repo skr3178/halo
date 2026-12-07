@@ -1,0 +1,64 @@
+# Buildops SMPO round 1 (Halo's reference-free preference optimisation): pairs from the refinement simulations, for
+# the same train day the cheapest safe plan (chosen) vs a plan that blew up (rejected); see buildops/build_pairs.py.
+# Starts from the merged v7m SFT model (Halo merge-peft-adapters) and trains a fresh LoRA on the SFT modules.
+# Margin: chosen and rejected share ~104 of ~119 completion tokens and rejected tokens are floored at -2.3, so the
+# reachable mean-token margin is ~0.29; target 0.15 (recipe 0.4). chosen_sft_ratio 0.9 keeps the CE on blow-up
+# plans small. One B200.
+
+# --- Model ---
+model_name_or_path: /mnt/halo/checkpoints/buildops-v7m-merged
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset: /mnt/halo/data/pairs_v1.jsonl
+test_size: 0.03
+pad_token: <unk>
+
+# --- SMPO ---
+beta: 1.0
+target_margin: 0.15
+initial_margin: 0.03
+chosen_sft_ratio: 0.9
+loss_type: smooth_lower_bound
+
+# --- LoRA (same modules as the SFT rounds) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+
+# --- Training ---
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+num_train_epochs: 2
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 0
+
+# --- Sequence lengths (longest pair here: 1,235 tokens) ---
+max_length: 1536
+max_prompt_length: 1408
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/buildops-smpo-v1
+eval_strategy: epoch
+save_strategy: epoch
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 5
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2

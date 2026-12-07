@@ -1,0 +1,25 @@
+name: test_000
+seed: 300000
+floor_plan:
+  width: 299
+  height: 187
+  num_floors: 2
+  min_room_size: 36
+  max_room_size: 53
+  building_shape: rectangle
+  shape_ratio: 0.3594
+  composite_coverage: 0.806
+  composite_style: architectural
+ahu:
+  num_ahus: 3
+  max_zones_per_ahu: 10
+construction: medium_concrete
+setpoint_schedule:
+  morning_start_hour: 8
+  evening_start_hour: 17
+  heating_setpoint_day: 294.0
+  cooling_setpoint_day: 298.0
+  heating_setpoint_night: 287.0
+  cooling_setpoint_night: 299.0
+simulation:
+  occupants_per_zone: 1
