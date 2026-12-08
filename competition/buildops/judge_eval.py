@@ -10,8 +10,13 @@ What it does:
 4. Scores it against the default plan's day (shipped with the item; --recompute_defaults simulates it too).
 Writes <out>/rows.jsonl and <out>/summary.json and prints the summary. The headline is mean_savings over all items.
 
-It runs in Halo's public image without installing anything: when the simulator's packages are missing, it puts
-the copies shipped in halo_image/ on the path (pure-Python packages plus stand-ins, see halo_image/README.md).
+Dependencies: Halo's images lack some of the simulator's packages (the vLLM image lacks pandas, scipy and more). At
+start, it installs only what is missing, pinned to the starter kit's versions, into a separate folder (BUILDOPS_DEPS_DIR,
+default <tmp>/buildops_eval_deps). The image itself is not changed. The judges allow this: "A pinned pip install at the
+start of the command counts as a patched image" (Discord FAQ, Post-training evaluation). Offline, it falls back to
+the copies shipped in halo_image/. The stand-ins in halo_image/shims (see halo_image/README.md) are used for OpenCV
+(always: checked identical to the kit's OpenCV) and, when the image has no working numba, for numba (identical
+results, about 3x slower).
 """
 from __future__ import annotations
 
@@ -19,20 +24,95 @@ import argparse
 import importlib.util
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import time
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-KIT = Path(os.environ.get("BUILDOPS_KIT", "/media/skr/storage/kaggle/neurips-2026-smart-buildings/starter-kit"))
+
+
+def _find_kit() -> Path:
+    """The Smart Buildings starter kit: $BUILDOPS_KIT, else the copy vendored in this repo, else our local clone."""
+    if os.environ.get("BUILDOPS_KIT"):
+        return Path(os.environ["BUILDOPS_KIT"])
+    vendored = HERE / "third_party" / "starter-kit"
+    if (vendored / "smart_buildings").exists():
+        return vendored
+    return Path("/media/skr/storage/kaggle/neurips-2026-smart-buildings/starter-kit")
+
+
+KIT = _find_kit()
+os.environ["BUILDOPS_KIT"] = str(KIT)  # task.py reads it too
+
+# What the simulator imports, pinned to the starter kit's versions. Installed only when the image lacks it.
+EVAL_DEPS = {
+    "pandas": "pandas==2.3.3", "scipy": "scipy==1.16.3", "sklearn": "scikit-learn==1.6.1",
+    "joblib": "joblib==1.5.3", "threadpoolctl": "threadpoolctl==3.6.0", "absl": "absl-py==1.4.0",
+    "gin": "gin-config==0.5.0", "gymnasium": "gymnasium==1.2.0", "farama_notifications": "farama-notifications==0.0.6",
+    "cloudpickle": "cloudpickle==3.1.2", "holidays": "holidays==0.95", "dateutil": "python-dateutil==2.9.0.post0",
+    "pytz": "pytz==2025.2", "tzdata": "tzdata==2026.3", "six": "six==1.17.0",
+    "typing_extensions": "typing_extensions==4.16.0",
+}
+NUMBA_DEPS = ["numba==0.65.0", "llvmlite==0.47.0"]  # only if the image has no working numba
+DEPS_DIR = Path(os.environ.get("BUILDOPS_DEPS_DIR", Path(tempfile.gettempdir()) / "buildops_eval_deps"))
+SHIMS = HERE / "halo_image" / "shims"
+SHIPPED = HERE / "halo_image" / "site_packages"
+
+
+def _probe() -> dict:
+    """In a fresh interpreter with DEPS_DIR on the path: which modules are missing, and does numba's njit work."""
+    code = ("import importlib.util as u, json\n"
+            "miss = [m for m in %r if u.find_spec(m) is None]\n"
+            "try:\n    from numba import njit; ok = True\nexcept Exception:\n    ok = False\n"
+            "print(json.dumps({'missing': miss, 'njit': ok}))") % (list(EVAL_DEPS) + ["matplotlib", "seaborn", "plotly"])
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(p for p in [str(DEPS_DIR), os.environ.get("PYTHONPATH", "")] if p))
+    r = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True)
+    return json.loads(r.stdout.strip().splitlines()[-1])
+
+
+def ensure_deps() -> dict:
+    """Pinned pip install of whatever the simulator needs and the image lacks, into DEPS_DIR. Returns a log entry."""
+    t0 = time.time()
+    state = _probe()
+    want = [EVAL_DEPS[m] for m in state["missing"] if m in EVAL_DEPS]
+    if not state["njit"] and not (DEPS_DIR / "numba").exists():
+        want += NUMBA_DEPS
+    log = {"installed": want, "pip_ok": True}
+    if want:
+        DEPS_DIR.mkdir(parents=True, exist_ok=True)
+        r = subprocess.run([sys.executable, "-m", "pip", "install", "--no-deps", "--target", str(DEPS_DIR), "--upgrade",
+                            "--disable-pip-version-check", "--no-input", "-q", *want], capture_output=True, text=True)
+        log["pip_ok"] = r.returncode == 0
+        if r.returncode != 0:
+            log["pip_error"] = r.stderr[-800:]
+            print("pip install failed, falling back to the copies shipped in halo_image/:\n" + r.stderr[-800:],
+                  file=sys.stderr)
+    log["setup_s"] = round(time.time() - t0, 1)
+    return log
 
 
 def setup_paths() -> None:
-    """Make the simulator importable: the kit, then the shipped packages and stand-ins if the image lacks them."""
-    extra = [str(KIT), str(HERE)]
-    if importlib.util.find_spec("gin") is None:
-        extra = [str(HERE / "halo_image" / "shims"), str(HERE / "halo_image" / "site_packages")] + extra
+    """Put the installed packages, the needed stand-ins, the kit and this folder on the path (workers inherit it)."""
+    if os.environ.get("BUILDOPS_PATHS"):
+        extra = os.environ["BUILDOPS_PATHS"].split(os.pathsep)
+    else:
+        state = _probe()
+        shims = ["cv2"] + [m for m in ("matplotlib", "seaborn", "plotly") if m in state["missing"]]
+        if not state["njit"]:
+            shims.append("numba")
+        shim_dir = Path(tempfile.mkdtemp(prefix="buildops_shims_"))
+        for m in shims:
+            src = SHIMS / m if (SHIMS / m).is_dir() else SHIMS / f"{m}.py"
+            (shim_dir / src.name).symlink_to(src)
+        extra = [str(shim_dir)] + ([str(DEPS_DIR)] if DEPS_DIR.exists() else [])
+        if "gin" in state["missing"]:  # pip failed or offline: the shipped pure-Python copies
+            extra.append(str(SHIPPED))
+        extra += [str(KIT), str(HERE)]
+        os.environ["BUILDOPS_PATHS"] = os.pathsep.join(extra)
+        os.environ["BUILDOPS_SHIMS_USED"] = ",".join(shims)
     for p in reversed(extra):
         if p not in sys.path:
             sys.path.insert(0, p)
@@ -80,10 +160,14 @@ def main() -> None:
     ap.add_argument("--concurrency", type=int, default=32)
     ap.add_argument("--sim_workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     ap.add_argument("--recompute_defaults", action="store_true")
+    ap.add_argument("--no_install", action="store_true", help="never pip install; use the shipped copies if needed")
     ap.add_argument("--candidates", type=int, default=1,
                     help="K plans per item; also report best-of-K checked in the simulator (default kept if none beats it)")
     args = ap.parse_args()
+    deps = {"installed": [], "setup_s": 0.0} if args.no_install else ensure_deps()
     setup_paths()
+    deps["stand_ins"] = os.environ.get("BUILDOPS_SHIMS_USED", "")
+    print("setup:", json.dumps(deps), flush=True)
     import eval_plans
     import task
     from plan_space import DEFAULT_PLAN, clip_plan
@@ -177,7 +261,8 @@ def main() -> None:
         summary["best_of_k"] = {"k": K, **summarize_all(bok_rows)}
     summary.update({"model": args.model, "seed": args.seed, "thinking": args.thinking, "regen_s": round(regen_s),
                     "generation_s": round(gen_s), "simulation_s": round(sim_s), "simulations": len(jobs),
-                    "sim_workers": args.sim_workers})
+                    "sim_workers": args.sim_workers, "temperature": args.temperature, "top_p": args.top_p,
+                    "setup": deps, "python": sys.version.split()[0]})
     with open(out / "rows.jsonl", "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")

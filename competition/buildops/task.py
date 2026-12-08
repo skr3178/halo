@@ -25,7 +25,9 @@ import yaml
 from plan_space import DEFAULT_PLAN, KNOBS, clip_plan
 
 DATA = Path(os.environ.get("BUILDOPS_DATA", "/media/skr/storage/kaggle/halo/scratch/buildops_data"))
-KIT = Path(os.environ.get("BUILDOPS_KIT", "/media/skr/storage/kaggle/neurips-2026-smart-buildings/starter-kit"))
+_VENDORED_KIT = Path(__file__).resolve().parent / "third_party" / "starter-kit"  # in the submission repo
+KIT = Path(os.environ.get("BUILDOPS_KIT") or (_VENDORED_KIT if (_VENDORED_KIT / "smart_buildings").exists()
+                                             else "/media/skr/storage/kaggle/neurips-2026-smart-buildings/starter-kit"))
 WEATHER_CSV = KIT / "smart_buildings/weather/csv"
 CELL_M2 = 0.2 * 0.2  # one control volume is 20 cm x 20 cm
 DATES_PER_SCENARIO = {"train": 4, "dev": 2, "test": 2, "fresh": 4}
