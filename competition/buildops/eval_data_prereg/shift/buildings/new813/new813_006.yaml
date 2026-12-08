@@ -1,0 +1,25 @@
+name: new813_006
+seed: 82301006
+floor_plan:
+  width: 311
+  height: 206
+  num_floors: 1
+  min_room_size: 24
+  max_room_size: 35
+  building_shape: composite
+  shape_ratio: 0.3265
+  composite_coverage: 0.7249
+  composite_style: architectural
+ahu:
+  num_ahus: 2
+  max_zones_per_ahu: 10
+construction: heavy_masonry
+setpoint_schedule:
+  morning_start_hour: 5
+  evening_start_hour: 21
+  heating_setpoint_day: 294.0
+  cooling_setpoint_day: 298.0
+  heating_setpoint_night: 291.0
+  cooling_setpoint_night: 301.0
+simulation:
+  occupants_per_zone: 2

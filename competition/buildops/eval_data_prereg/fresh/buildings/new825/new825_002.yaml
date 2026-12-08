@@ -1,0 +1,25 @@
+name: new825_002
+seed: 83503002
+floor_plan:
+  width: 237
+  height: 226
+  num_floors: 2
+  min_room_size: 25
+  max_room_size: 36
+  building_shape: composite
+  shape_ratio: 0.3841
+  composite_coverage: 0.7104
+  composite_style: architectural
+ahu:
+  num_ahus: 3
+  max_zones_per_ahu: 10
+construction: light_steel_frame
+setpoint_schedule:
+  morning_start_hour: 6
+  evening_start_hour: 20
+  heating_setpoint_day: 295.0
+  cooling_setpoint_day: 298.0
+  heating_setpoint_night: 290.0
+  cooling_setpoint_night: 299.0
+simulation:
+  occupants_per_zone: 1
