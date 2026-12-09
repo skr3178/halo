@@ -34,12 +34,14 @@ Greedy decoding is not bit-repeatable on every GPU: a second run on the test set
 ## How to reproduce
 
 ```bash
-python3 competition/buildops/eval_command.py --model <final model> --seed 0
+python3 competition/buildops/eval_command.py --model sangramrout/Nemotron-3-Nano-4B-BuildOps --seed 0
 ```
 
 One GPU, in Halo's vLLM image; the command starts vLLM itself (or uses `VLLM_SERVER_URL`). Run it with
 `--model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` for the base. Training, from the published data:
 `bash competition/buildops/final_recipe.sh` in Halo's image (SFT, merge, SMPO, merge, blend; seed 0; one GPU).
+Model: https://huggingface.co/sangramrout/Nemotron-3-Nano-4B-BuildOps. Training data:
+https://huggingface.co/datasets/sangramrout/buildops-nemotron-train.
 
 ## What it builds on
 

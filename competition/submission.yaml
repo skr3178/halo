@@ -54,7 +54,7 @@ base_commit: "4a6c0a60420262c1da8de11b32277a0d1bc1581b"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: "python3 competition/buildops/eval_command.py --model <final model> --seed 0"       # ONE command that reproduces your result
+  command: "python3 competition/buildops/eval_command.py --model sangramrout/Nemotron-3-Nano-4B-BuildOps --seed 0"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -102,11 +102,11 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/sangramrout/Nemotron-3-Nano-4B-BuildOps"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/buildops/configs/final/buildops-final-sft.yaml"            # path of the Halo config you trained with
   command: "bash competition/buildops/final_recipe.sh"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "https://huggingface.co/datasets/sangramrout/buildops-nemotron-train"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/buildops"      # path of the code that generated it
   generated_with: ["nebius: openai/gpt-oss-120b", "vllm (self-hosted): nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python3 competition/buildops/eval_command.py --model <model> --seed <seed>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
