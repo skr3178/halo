@@ -1,0 +1,22 @@
+{
+ "blend90/think": {
+  "gsm8k_acc": 0.9233,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8784,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8914,
+  "cut_at_max_tokens": 28,
+  "errors": 0,
+  "seconds": 319
+ },
+ "blend90/nothink": {
+  "gsm8k_acc": 0.81,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8373,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8812,
+  "cut_at_max_tokens": 38,
+  "errors": 0,
+  "seconds": 118
+ }
+}

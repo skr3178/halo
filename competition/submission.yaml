@@ -28,13 +28,13 @@ track: "ft-nemotron"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal", "nebius"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Nemotron Nano 4B plans a building's daily heating and cooling: about 27% lower simulated cost than the default schedule, no unsafe days"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Post-trained Nemotron 3 Nano 4B with Halo (LoRA SFT, then SMPO, then a 0.9 weight blend with the base) to write a building's next-day HVAC plan (ten settings on top of its default controller) from a building card, the weather forecast and an optional operator note. The Smart Buildings simulator scores each plan against the building's default plan. Training targets come from a simulator teacher (search, random-forest smoothing, three refinement rounds); SMPO pairs a safe plan against one that blew up on the same day. On 193 test days in 18 unseen buildings the final model saves 26.9% vs -2.7% for the base, with no unsafe day; on pre-registered fresh buildings +30.5% (base -1.2%) and in an unseen climate +24.0% (base -2.2%). General skills stay near the base (IFEval -0.6, GSM8K reasoning-off +9.3 points)."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -54,7 +54,7 @@ base_commit: "4a6c0a60420262c1da8de11b32277a0d1bc1581b"
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: "python3 competition/buildops/eval_command.py --model <final model> --seed 0"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
@@ -68,13 +68,13 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
+  metric: "mean daily savings vs the building's default plan on the test set (193 building-days, 18 unseen buildings); simulated cost = 60% comfort + 20% energy + 20% carbon"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "%"
+  baseline: -2.7    # headline number WITHOUT your change (base commit, or the base model)
+  value: 26.9       # the same WITH it
   repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  seed: 0
+  conditions: "greedy (temperature 0, top_p 1), reasoning off, one request at a time, vLLM prefix caching off, merged weights, max_tokens 1024; Halo vLLM image vllm-0.32.0-1.3.0"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
@@ -104,13 +104,13 @@ optimization:
 finetune:
   checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "competition/buildops/configs/final/buildops-final-sft.yaml"            # path of the Halo config you trained with
+  command: "bash competition/buildops/final_recipe.sh"           # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  dataset_code: "competition/buildops"      # path of the code that generated it
+  generated_with: ["nebius: openai/gpt-oss-120b", "vllm (self-hosted): nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16"]    # models that generated the data, each as "<service>: <model>"
+  eval_command: "python3 competition/buildops/eval_command.py --model <model> --seed <seed>"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "competition/buildops/eval_data"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,7 +120,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "Modal: simulator search and refinement for the teacher (~37,600 simulated building-days per round), every SFT / SMPO / offline-GRPO run on one B200 in Halo's image, merges on CPU, evaluations on L40S. Nebius Token Factory: openai/gpt-oss-120b wrote the operator-note paraphrases and the general replay prompts."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -149,16 +149,16 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["Smart Buildings simulator and starter kit (Apache-2.0): https://github.com/smart-buildings-2026/starter-kit, commit 1fb75606d12e016463fbc63de704967c5b2bf9d5"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/buildops/results", "competition/buildops/eval_data_prereg/PREREGISTRATION.md"]       # paths with logs, traces or profiles
+agents: [{name: "Claude Code", model: "Claude Opus 5.5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "Greedy decoding is not bit-repeatable on every GPU: two runs of the final model on the test set agreed on 30 of 193 plans and differed slightly on the rest; the means were +26.9% and +26.5%, both with no unsafe day. The final model ships greedy because its safety only holds greedy. Model chosen on a separate dev set (115 days); the fresh and shifted sets were hashed before any model ran on them."           # free form: anything else the judges should know
+limitations: "Simulator only; not tried in a real building. The model ignores the operator notes (removing them changes nothing). Sampled at temperature 0.6 it is unsafe on 3-5% of days. Single-answer savings stay well under what simulator-checked search reaches (+50% with 32 tries). General knowledge not measured; IFEval 0.6 points under the base."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

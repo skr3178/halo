@@ -1,0 +1,61 @@
+{
+ "n": 58,
+ "valid_rate": 1,
+ "complete_rate": 1,
+ "mean_savings": 0.2402,
+ "mean_savings_work_days": 0.2842,
+ "mean_savings_other_days": 0.0291,
+ "unsafe_rate": 0,
+ "mean_cost": 0.0297,
+ "mean_default_cost": 0.045,
+ "new813": {
+  "n": 58,
+  "valid_rate": 1,
+  "complete_rate": 1,
+  "mean_savings": 0.2402,
+  "mean_savings_work_days": 0.2842,
+  "mean_savings_other_days": 0.0291,
+  "unsafe_rate": 0,
+  "mean_cost": 0.0297,
+  "mean_default_cost": 0.045
+ },
+ "plain": {
+  "n": 36,
+  "valid_rate": 1,
+  "complete_rate": 1,
+  "mean_savings": 0.2518,
+  "mean_savings_work_days": 0.3043,
+  "mean_savings_other_days": 0.0343,
+  "unsafe_rate": 0,
+  "mean_cost": 0.0347,
+  "mean_default_cost": 0.0503
+ },
+ "notes": {
+  "n": 22,
+  "valid_rate": 1,
+  "complete_rate": 1,
+  "mean_savings": 0.2213,
+  "mean_savings_work_days": 0.2536,
+  "mean_savings_other_days": 0.0168,
+  "unsafe_rate": 0,
+  "mean_cost": 0.0216,
+  "mean_default_cost": 0.0365
+ },
+ "model": "final",
+ "seed": 0,
+ "thinking": false,
+ "regen_s": 2,
+ "generation_s": 69,
+ "simulation_s": 128,
+ "simulations": 116,
+ "sim_workers": 14,
+ "temperature": 0.0,
+ "top_p": 1.0,
+ "setup": {
+  "installed": [],
+  "pip_ok": true,
+  "setup_s": 0.4,
+  "stand_ins": "cv2,matplotlib,seaborn,plotly"
+ },
+ "python": "3.12.3"
+}

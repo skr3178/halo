@@ -16,8 +16,12 @@ The launch line (printed by --print_launch, written to <out>/vllm_launch.txt):
     vllm serve <model> --port 8000 <VLLM_FLAGS below> [--enable-lora --max-lora-rank 16 --lora-modules buildops=<adapter>]
 
 With an adapter, the served name is "buildops": pass --model buildops when you start the server yourself.
-Repeatability: requests go one at a time by default, and the checkpoint should be merged weights. On 7 Dec, the same
-greedy request through a LoRA adapter gave different plans even one at a time; merged weights gave identical ones.
+Sampling: greedy (temperature 0, top_p 1) by default. The final model's safety only holds greedy; the base model is
+run with the same setting. Override with --temperature / --top_p.
+Repeatability: requests go one at a time by default, and the checkpoint should be merged weights. Even so, greedy
+decoding is not bit-repeatable on every GPU: on Modal's L40S (9 Dec) two runs of the final model on the 193 test items
+agreed on 30 plans and differed slightly on the rest; the mean moved 0.4 points (+26.9% vs +26.5%) and no run was
+unsafe. Seeds do not change greedy requests; repeats measure this run-to-run noise.
 Everything else goes to judge_eval.py, e.g. --candidates 4 (best of 4), --splits test, --limit 20, --out <dir>.
 Results: <out>/summary.json (headline: mean_savings) and <out>/rows.jsonl.
 """
@@ -80,6 +84,8 @@ def main() -> None:
     ap.add_argument("--concurrency", type=int, default=1,
                     help="requests in flight; 1 (default) makes greedy reruns repeatable: vLLM's output for a request "
                          "depends on what else is in the batch")
+    ap.add_argument("--temperature", type=float, default=0.0, help="0 = greedy (default, the shipped setting)")
+    ap.add_argument("--top_p", type=float, default=1.0)
     ap.add_argument("--print_launch", action="store_true", help="print the vLLM launch line and exit")
     args, rest = ap.parse_known_args()
 
@@ -116,7 +122,8 @@ def main() -> None:
 
     try:
         r = subprocess.run([sys.executable, str(HERE / "judge_eval.py"), "--base_url", base_url, "--model", served,
-                            "--seed", str(args.seed), "--out", str(out), "--concurrency", str(args.concurrency), *rest])
+                            "--seed", str(args.seed), "--out", str(out), "--concurrency", str(args.concurrency),
+                            "--temperature", str(args.temperature), "--top_p", str(args.top_p), *rest])
     finally:
         if server is not None:
             server.terminate()

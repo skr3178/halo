@@ -1,0 +1,42 @@
+{
+ "v7m/think": {
+  "gsm8k_acc": 0.9267,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8627,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8723,
+  "cut_at_max_tokens": 33,
+  "errors": 0,
+  "seconds": 420
+ },
+ "v7m/nothink": {
+  "gsm8k_acc": 0.8067,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8431,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8863,
+  "cut_at_max_tokens": 36,
+  "errors": 0,
+  "seconds": 159
+ },
+ "v7l/think": {
+  "gsm8k_acc": 0.93,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8706,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8825,
+  "cut_at_max_tokens": 30,
+  "errors": 0,
+  "seconds": 392
+ },
+ "v7l/nothink": {
+  "gsm8k_acc": 0.8333,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8412,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8851,
+  "cut_at_max_tokens": 35,
+  "errors": 0,
+  "seconds": 160
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "n": 115,
+ "valid_rate": 1,
+ "complete_rate": 1,
+ "mean_savings": 0.3316,
+ "mean_savings_work_days": 0.3767,
+ "mean_savings_other_days": 0.1978,
+ "unsafe_rate": 0.0783,
+ "mean_cost": 0.0496,
+ "mean_default_cost": 0.0787,
+ "plain": {
+  "n": 80,
+  "valid_rate": 1,
+  "complete_rate": 1,
+  "mean_savings": 0.3318,
+  "mean_savings_work_days": 0.3798,
+  "mean_savings_other_days": 0.2055,
+  "unsafe_rate": 0.075,
+  "mean_cost": 0.0509,
+  "mean_default_cost": 0.0808
+ },
+ "notes": {
+  "n": 35,
+  "valid_rate": 1,
+  "complete_rate": 1,
+  "mean_savings": 0.3309,
+  "mean_savings_work_days": 0.3703,
+  "mean_savings_other_days": 0.1735,
+  "unsafe_rate": 0.0857,
+  "mean_cost": 0.0467,
+  "mean_default_cost": 0.0738
+ },
+ "split": "dev",
+ "kind": "all",
+ "model": "v7m",
+ "seed": 0,
+ "thinking": false,
+ "temperature": 0.0,
+ "generation_s": 21,
+ "simulation_s": 411,
+ "simulations": 115
+}

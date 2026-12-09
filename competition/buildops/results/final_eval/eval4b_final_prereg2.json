@@ -1,0 +1,7 @@
+[
+ {"name": "final", "model": "/mnt/halo/checkpoints/buildops-blend90", "adapter": null,
+  "evals": [{"data": "fresh", "run": "greedy", "seeds": [0]}, {"data": "shift", "run": "greedy", "seeds": [0]},
+            {"data": "test", "run": "greedy", "seeds": [1]}], "general": false},
+ {"name": "base", "model": "/mnt/halo/hf/hub/models--nvidia--NVIDIA-Nemotron-3-Nano-4B-BF16/snapshots/dfaf35de3e30f1867dd8dbc38a7fc9fb52d3914f", "adapter": null,
+  "evals": [{"data": "shift", "run": "greedy", "seeds": [0]}], "general": false}
+]

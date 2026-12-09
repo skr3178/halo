@@ -1,0 +1,42 @@
+{
+ "nano4b/think": {
+  "gsm8k_acc": 0.9267,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8843,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.9068,
+  "cut_at_max_tokens": 20,
+  "errors": 0,
+  "seconds": 350
+ },
+ "nano4b/nothink": {
+  "gsm8k_acc": 0.7167,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8471,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.894,
+  "cut_at_max_tokens": 35,
+  "errors": 0,
+  "seconds": 143
+ },
+ "v4-s750/think": {
+  "gsm8k_acc": 0.93,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8373,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8506,
+  "cut_at_max_tokens": 41,
+  "errors": 0,
+  "seconds": 414
+ },
+ "v4-s750/nothink": {
+  "gsm8k_acc": 0.4633,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8353,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8889,
+  "cut_at_max_tokens": 33,
+  "errors": 0,
+  "seconds": 149
+ }
+}

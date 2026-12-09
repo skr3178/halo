@@ -1,0 +1,60 @@
+# Buildops offline GRPO template (filled by run_grpo_round.sh: MODEL, DATASET, OUTPUT).
+# PILOT 9 Dec: 400 days of EI samples from merged SMPO v2, 16 groups/step, ~50 steps. Starts from the merged model; a fresh LoRA learns from groups of plans scored in the simulator
+# (the model's own samples plus teacher plans), reward = savings vs the default plan, minus 0.5 if unsafe.
+# KL to the starting model is scored live with the adapter disabled. One 24 GB RTX PRO 4000 Blackwell.
+
+# --- Model ---
+model_name_or_path: /mnt/halo/checkpoints/buildops-smpo2-merged
+attn_implementation: sdpa
+
+# --- Dataset ---
+dataset:
+- /mnt/halo/data/pilot_ei1_400.jsonl
+
+# --- Offline GRPO ---
+advantage_method: quantile_norm
+loss_type: grpo
+kl_beta: 0.05
+initial_min_log_prob: -0.5
+max_prompt_length: 2048
+max_completion_length: 256
+
+# --- LoRA ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- in_proj
+- out_proj
+
+# --- Training ---
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+num_train_epochs: 2
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 5
+seed: 0
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/buildops-grpo-pilot
+eval_strategy: "no"
+save_strategy: epoch
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 2
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
+dataloader_drop_last: true
+pad_token: <unk>

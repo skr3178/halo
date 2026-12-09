@@ -1,0 +1,42 @@
+{
+ "n": 115,
+ "valid_rate": 1,
+ "complete_rate": 1,
+ "mean_savings": -0.0056,
+ "mean_savings_work_days": -0.0017,
+ "mean_savings_other_days": -0.0171,
+ "unsafe_rate": 0.0087,
+ "mean_cost": 0.0789,
+ "mean_default_cost": 0.0787,
+ "plain": {
+  "n": 80,
+  "valid_rate": 1,
+  "complete_rate": 1,
+  "mean_savings": -0.004,
+  "mean_savings_work_days": 0.0,
+  "mean_savings_other_days": -0.0147,
+  "unsafe_rate": 0,
+  "mean_cost": 0.081,
+  "mean_default_cost": 0.0808
+ },
+ "notes": {
+  "n": 35,
+  "valid_rate": 1,
+  "complete_rate": 1,
+  "mean_savings": -0.0092,
+  "mean_savings_work_days": -0.0053,
+  "mean_savings_other_days": -0.0245,
+  "unsafe_rate": 0.0286,
+  "mean_cost": 0.0739,
+  "mean_default_cost": 0.0738
+ },
+ "split": "dev",
+ "kind": "all",
+ "model": "nano4b",
+ "seed": 0,
+ "thinking": false,
+ "temperature": 0.0,
+ "generation_s": 19,
+ "simulation_s": 30,
+ "simulations": 9
+}

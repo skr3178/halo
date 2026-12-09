@@ -1,0 +1,22 @@
+{
+ "smpo2m/think": {
+  "gsm8k_acc": 0.91,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.849,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8646,
+  "cut_at_max_tokens": 40,
+  "errors": 0,
+  "seconds": 338
+ },
+ "smpo2m/nothink": {
+  "gsm8k_acc": 0.8067,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.8353,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8799,
+  "cut_at_max_tokens": 42,
+  "errors": 0,
+  "seconds": 126
+ }
+}

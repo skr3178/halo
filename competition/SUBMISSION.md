@@ -7,36 +7,51 @@ update this file in the same commit as the manifest, and state no number here th
 
 - Track: ft-nemotron
 - Model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Best-use tracks: modal, nebius
+- Team lead: @skr3178
+- Branch of the public fork that holds the final code: work
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Nemotron 3 Nano 4B, post-trained with Halo, writes a building's next-day heating and cooling plan: ten settings on
+top of the building's default controller, from a building card, the weather forecast and an optional operator note.
+The Smart Buildings simulator runs the day and scores the plan against the default plan (cost = 60% comfort, 20%
+energy, 20% carbon). Training targets come from a simulator teacher (plan search, random-forest smoothing, three
+refinement rounds). The recipe is Halo LoRA SFT, then Halo SMPO on safe-vs-blown-up plan pairs, then a 0.9 weight
+blend with the base model, which keeps general skills near the base. Code: `competition/buildops/`.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Mean daily savings vs the building's default plan on the test set (193 building-days, 18 buildings never seen in
+training): base model -2.7%, ours 26.9% (seed 0), with no unsafe day. Conditions: greedy (temperature 0, top_p 1),
+reasoning off, one request at a time, vLLM prefix caching off, merged weights, Halo's vLLM image
+vllm-0.32.0-1.3.0. Pre-registered sets, run once after the model was chosen on dev: fresh buildings +30.5% (base
+-1.2%), unseen climate +24.0% (base -2.2%). Every run, with confidence intervals: `competition/buildops/results/`.
+
+Greedy decoding is not bit-repeatable on every GPU: a second run on the test set changed most plans slightly and gave
++26.5%, again with no unsafe day.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python3 competition/buildops/eval_command.py --model <final model> --seed 0
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One GPU, in Halo's vLLM image; the command starts vLLM itself (or uses `VLLM_SERVER_URL`). Run it with
+`--model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` for the base. Training, from the published data:
+`bash competition/buildops/final_recipe.sh` in Halo's image (SFT, merge, SMPO, merge, blend; seed 0; one GPU).
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The Smart Buildings simulator and starter kit (Apache-2.0), https://github.com/smart-buildings-2026/starter-kit,
+commit 1fb75606d12e016463fbc63de704967c5b2bf9d5.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Simulator only; not tried in a real building. The model ignores the operator notes (removing them changes nothing).
+Sampled at temperature 0.6 it is unsafe on 3-5% of days, so it ships greedy. Single-answer savings stay well under
+what simulator-checked search reaches (+50% with 32 tries). General knowledge not measured; IFEval 0.6 points under
+the base.
 
 ## Acknowledgment
 
