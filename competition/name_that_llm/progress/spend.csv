@@ -1,0 +1,9 @@
+time_ist,platform,usd,source,what
+2026-12-08 23:55,Modal,1.67,billing (hour 18 UTC),Qwen3-4B SFT pilot + eval
+2026-12-09 01:08,Modal,4.46,billing (hour 19 UTC),4 untrained probes; Ministral/Gemma/Qwen short SFT; ranking evals
+2026-12-09 14:30,Modal,0.02,billing (hour 09 UTC),small checks
+2026-12-09 15:01,Brev,9.20,run time (2 h x $4.55),14B / 5 epochs / Base on one H100 PCIe
+2026-12-09 15:36,Modal,1.00,estimate inside billed hour 10 UTC,text-only model copy + classifier on official texts + eval
+2026-12-09 15:47,Modal,1.90,estimate inside billed hour 10 UTC,pool run 1 (stopped at step 1100) + eval
+2026-12-09 16:40,Modal,6.33,billing hours 10-11 UTC minus the two estimates above,pool run 2 (49 min B200) + eval
+2026-12-09 19:13,Modal,0.76,billing (hour 13 UTC),merge + stage 2 + eval

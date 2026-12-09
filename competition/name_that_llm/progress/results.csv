@@ -1,0 +1,10 @@
+time_ist,rank_key,label,status,gpu,note
+2026-12-09 01:08,ministral3_8b_raw,Untrained Ministral 3 8B,start,-,names the author by log-probability of each of the 18 names
+2026-12-09 01:08,ministral3_8b_ft,SFT on official texts,kept,B200,LoRA r16 3 ep; 7.1 min
+2026-12-09 15:01,ministral3_14b_ft,14B SFT,dropped,H100 PCIe (Brev),same recipe on Ministral 3 14B
+2026-12-09 15:01,ministral3_8b_5ep_ft,SFT 5 epochs,dropped,H100 PCIe (Brev),overfits
+2026-12-09 15:01,ministral3_8b_base_ft,8B Base SFT,dropped,H100 PCIe (Brev),Base checkpoint + Instruct chat template
+2026-12-09 15:36,clf_ministral3_8b_official_ft,Classifier on official texts,dropped,B200,Halo classification LoRA r16 + score head; 4.6 min
+2026-12-09 15:47,clf_ministral3_8b_pool_ck1000_ft,Classifier + pool (stopped run),dropped,B200,run 1 stopped at step 1100 of 3841 by a session restart; checkpoint 1000
+2026-12-09 16:40,clf_ministral3_8b_pool_ft,Classifier + 118k pool texts,kept,B200,1 epoch on 118577 Open Pool texts + official x2; 49.2 min
+2026-12-09 19:13,clf_ministral3_8b_stage2_ft,+ stage 2 on official texts,kept,B200,Kaggle two-stage recipe: merge then 2 ep official only at LR 5e-5; 3.8 min

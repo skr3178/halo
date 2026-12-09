@@ -1,0 +1,35 @@
+# Name that LLM, step 1 of the Kaggle recipe (9 Dec 2026): STAGE 2 of the two-stage recipe (nishantdahal,
+# dhruvtibarewal): continue today's best classifier (ntl-clf-pool2/checkpoint-3841, 0.594 dev; 1 epoch on 118,577 Open
+# Pool texts + official x2) on the 2,159 official texts ONLY, 2 epochs, half the learning rate. Halo's resume continues
+# the same run, so stage 1's adapter + score head are merged into the base first (scripts/modal_clf.py::merge) and this
+# run trains a fresh LoRA r16 (score head trained again, starting from stage 1's) on that merged model.
+model_name_or_path: /mnt/halo/models/ministral3-8b-clf-stage1
+use_liger_kernel: false
+attn_implementation: sdpa
+dataset: /mnt/halo/data/clf_official.jsonl
+use_peft: true
+lora_task_type: SEQ_CLS
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: '.*layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_train_epochs: 2
+learning_rate: 5.0e-05
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 20
+seed: 0
+max_length: 512
+output_dir: /mnt/halo/checkpoints/ntl-clf-stage2
+eval_strategy: "no"
+save_strategy: epoch
+save_only_model: true
+logging_steps: 10
+logging_first_step: true
+report_to: none
+remove_unused_columns: true
+dataloader_num_workers: 2

@@ -1,0 +1,34 @@
+# Name that LLM, CLASSIFIER pilot (9 Dec 2026): Ministral 3 8B Instruct (text-only copy, see scripts/modal_clf.py),
+# Halo classification (AutoModelForSequenceClassification -> Ministral3ForSequenceClassification, last-token score
+# head), LoRA r16 + trained score head, on the 2,159 official texts of the 120 train prompts. Ablation for the pool run.
+# Runs on a Modal B200 with Halo's image via scripts/modal_train.py --method classification.
+model_name_or_path: /mnt/halo/models/ministral3-8b-instruct-text
+use_liger_kernel: false
+attn_implementation: sdpa
+dataset: /mnt/halo/data/clf_official.jsonl
+use_peft: true
+lora_task_type: SEQ_CLS
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: '.*layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+per_device_train_batch_size: 16
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+num_train_epochs: 3
+learning_rate: 1.0e-04
+weight_decay: 0.01
+lr_scheduler_type: cosine
+warmup_steps: 20
+seed: 0
+max_length: 512
+output_dir: /mnt/halo/checkpoints/ntl-clf-official
+eval_strategy: "no"
+save_strategy: epoch
+save_only_model: true
+logging_steps: 10
+logging_first_step: true
+report_to: none
+remove_unused_columns: true
+dataloader_num_workers: 2

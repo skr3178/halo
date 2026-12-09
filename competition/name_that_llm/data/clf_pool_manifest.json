@@ -1,0 +1,381 @@
+{
+ "pool": "crtproduction/name-that-llm-open-pool (Kaggle, v20, CC BY-SA 4.0)",
+ "filters": {
+  "flag_near_train_prompt": false,
+  "flag_train_prompt_regen": false,
+  "max_sim_train_prompt_max": 0.25,
+  "flag_kb_proxy_after_ruling": false,
+  "flag_gemini37_routing_risk": false,
+  "exact_official_text_removed": true,
+  "cap_per_label": 6700,
+  "seed": 0
+ },
+ "pool_rows_total": 348023,
+ "pool_rows_after_filters": 315272,
+ "pool_rows_used": 118577,
+ "official_rows": 2159,
+ "official_repeat": 2,
+ "train_rows": 122895,
+ "dev_rows": 540,
+ "per_label": {
+  "claude-fable-5": 6700,
+  "claude-opus-4-6": 6700,
+  "claude-opus-4-8": 6700,
+  "claude-opus-5": 6700,
+  "claude-sonnet-5": 6700,
+  "gemini-3.1-pro-preview": 6700,
+  "gemini-3.6-flash": 6700,
+  "gemini-3.7-flash": 6700,
+  "gemini-3.8-flash": 6700,
+  "glm-5.3": 6700,
+  "glm-5.3-flash": 6700,
+  "gpt-5.5": 6700,
+  "gpt-5.6-luna": 6700,
+  "gpt-5.6-sol": 6700,
+  "gpt-5.6-terra": 6700,
+  "gpt-6-astra": 6700,
+  "kimi-k3": 6700,
+  "qwen3.8-max": 4677
+ },
+ "sources": [
+  {
+   "source_dataset": "ystsuji/ntl-stage1-pool-union-meta",
+   "source_license": "CC BY-SA 4.0",
+   "rows": 15819
+  },
+  {
+   "source_dataset": "drjcfmd/ntl-generated-v2",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 7647
+  },
+  {
+   "source_dataset": "harshitkmr/ntl-google-gen-v1",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 6445
+  },
+  {
+   "source_dataset": "trnhip/ntl-api-gen",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 6076
+  },
+  {
+   "source_dataset": "kaanefekeles/ntl-claude-api-generations",
+   "source_license": "CC0-1.0",
+   "rows": 5538
+  },
+  {
+   "source_dataset": "willrice/name-that-llm-openrouter-harvest",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 5194
+  },
+  {
+   "source_dataset": "elliotthankinson/ntl-exact-gens-v3",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 4947
+  },
+  {
+   "source_dataset": "arxitekton/ntl-claude-gen-v1",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 4651
+  },
+  {
+   "source_dataset": "prvsiyan/name-that-llm-claude-paragraphs",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 4397
+  },
+  {
+   "source_dataset": "kilupy/ntl-claude-family-passages",
+   "source_license": "CC BY 4.0 (stated in the dataset README; Kaggle licence field unset)",
+   "rows": 4338
+  },
+  {
+   "source_dataset": "c0nn1e/ntl-gemini-37-38-flash-matched-pairs",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 4162
+  },
+  {
+   "source_dataset": "abdullah1afify/ntl-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 3551
+  },
+  {
+   "source_dataset": "kiffaz210/ntl-glm53-nebius-gens",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 2896
+  },
+  {
+   "source_dataset": "davidpiln/ntl-vertex-gemini-gen",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 2422
+  },
+  {
+   "source_dataset": "lxdlxdlxd/ntl-synth-generations-v1",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1995
+  },
+  {
+   "source_dataset": "tadeuhayashida/ntl-gen003-claude-panel",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 1916
+  },
+  {
+   "source_dataset": "arxitekton/ntl-claude-gen-v2",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1887
+  },
+  {
+   "source_dataset": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+   "source_license": "CC BY 4.0",
+   "rows": 1748
+  },
+  {
+   "source_dataset": "alperen5252525/ntl-vertex-gemini-proxy-gpt-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1703
+  },
+  {
+   "source_dataset": "lucasboesen/ntl-free-proxy-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1650
+  },
+  {
+   "source_dataset": "elliotthankinson/ntl-tells-v4",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1603
+  },
+  {
+   "source_dataset": "vbandaru/ntl-extra-passages-w05",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1559
+  },
+  {
+   "source_dataset": "abhinavsaipodugu/ntl-proxy-gpt-gemini-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1534
+  },
+  {
+   "source_dataset": "aswathvanan/ntl-proxy-passages",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 1505
+  },
+  {
+   "source_dataset": "kilupy/ntl-18-model-corpus",
+   "source_license": "CC BY 4.0 (stated in the dataset README; Kaggle licence field unset)",
+   "rows": 1499
+  },
+  {
+   "source_dataset": "alessandrolair/ntl-kaggle-benchmarks-generated-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1289
+  },
+  {
+   "source_dataset": "coiland1/ntl-newauth-cg",
+   "source_license": "CC0-1.0",
+   "rows": 1274
+  },
+  {
+   "source_dataset": "adisak/kimi-k3-reasoning-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1156
+  },
+  {
+   "source_dataset": "michaelsemenoff/ntl-own-extra-v1",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1156
+  },
+  {
+   "source_dataset": "kenandemirci/ntl-glm-gemini-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1103
+  },
+  {
+   "source_dataset": "michaelsemenoff/ntl-pool-v3",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 1055
+  },
+  {
+   "source_dataset": "pardheev/ntl-proxy-extra-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 854
+  },
+  {
+   "source_dataset": "darragh1walsh/ntl-kaggle-ai-gen-run-1",
+   "source_license": "CC0-1.0",
+   "rows": 835
+  },
+  {
+   "source_dataset": "dedruck/ntl-proxy-gen",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 780
+  },
+  {
+   "source_dataset": "seyitkaangunes/ntl-extra-api-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 735
+  },
+  {
+   "source_dataset": "mathleteutd/ntl-12-model-proxy-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 717
+  },
+  {
+   "source_dataset": "yutoab/ntl-free-proxy-thin-labels",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 706
+  },
+  {
+   "source_dataset": "vidhikishorwaghela/ntl-own-proxy-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 702
+  },
+  {
+   "source_dataset": "zbigniewkirchner/ntl-extra-gpt-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 701
+  },
+  {
+   "source_dataset": "zeminglii/ntl-own-exact-route-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 691
+  },
+  {
+   "source_dataset": "danielandresmiranda/ntl-openrouter-glm-kimi",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 661
+  },
+  {
+   "source_dataset": "chosunghwan/ntl-gemini-new-prompts",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 605
+  },
+  {
+   "source_dataset": "philipvallen/ntl-pools",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 537
+  },
+  {
+   "source_dataset": "tadeuhayashida/ntl-claude-fable-5-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 484
+  },
+  {
+   "source_dataset": "trnhip/ntl-proxy-gen",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 460
+  },
+  {
+   "source_dataset": "carlosoponce/ntl-own-proxy-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 402
+  },
+  {
+   "source_dataset": "bingli283/ntl-gen-pilot-v1",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 390
+  },
+  {
+   "source_dataset": "jadkutbi/ntl-own-proxy-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 344
+  },
+  {
+   "source_dataset": "dophuchung/ntl-proxy-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 340
+  },
+  {
+   "source_dataset": "zitaoxu2002/ntl-proxy-passages-pre-ruling",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 335
+  },
+  {
+   "source_dataset": "ziyuzhou1207/ntl-zz-proxy-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 316
+  },
+  {
+   "source_dataset": "simonrba/ntl-pool-extra",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 303
+  },
+  {
+   "source_dataset": "haileycheng/name-that-llm-same-prompt-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 302
+  },
+  {
+   "source_dataset": "kaplinskiy/ntl-gpt-proxy-passages",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 299
+  },
+  {
+   "source_dataset": "nuridudak/ntl-130k-clean-passages",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 279
+  },
+  {
+   "source_dataset": "illiadolenko/ntl-generated-corpus-v1",
+   "source_license": "CC0-1.0",
+   "rows": 270
+  },
+  {
+   "source_dataset": "asiralabi/ntl-src",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 265
+  },
+  {
+   "source_dataset": "earthmaker/ntl-own-prompt-generations",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 257
+  },
+  {
+   "source_dataset": "prvsiyan/prvsiyans-extended-name-that-llm-dataset",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 257
+  },
+  {
+   "source_dataset": "prvsiyan/ntl-own-prompt-generations-v1",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 245
+  },
+  {
+   "source_dataset": "alperen5252525/ntl-public-passage-pool-v1",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 215
+  },
+  {
+   "source_dataset": "rainycloudss/ntl-free-proxy-fresh-prompts",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 189
+  },
+  {
+   "source_dataset": "hansamaqht/name-that-llm-glm-extra",
+   "source_license": "CC0-1.0",
+   "rows": 181
+  },
+  {
+   "source_dataset": "keshavatearth/ntl-gpt-new-prompts-v1",
+   "source_license": "Attribution 4.0 International (CC BY 4.0)",
+   "rows": 179
+  },
+  {
+   "source_dataset": "mrralphie/ntl-pool-b2m",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 16
+  },
+  {
+   "source_dataset": "dominicjamil/ntl-pools",
+   "source_license": "CC0-1.0",
+   "rows": 6
+  },
+  {
+   "source_dataset": "swaroopmeher/ntl-public-data-sub1020",
+   "source_license": "CC-BY-SA-4.0",
+   "rows": 4
+  }
+ ],
+ "max_sim_train_prompt_used": {
+  "mean": 0.0787,
+  "max": 0.25
+ }
+}

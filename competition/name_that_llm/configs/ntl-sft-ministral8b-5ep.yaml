@@ -1,0 +1,34 @@
+# Name that LLM: Ministral 3 8B Instruct LoRA, 5 epochs instead of 3 (is 3 the ceiling?).
+# Copied from qwen_pilot/configs/qwen-sft-q1-modal.yaml (the Halo v7 recipe on Qwen); data, epochs, output differ.
+# Runs on a Modal B200 with Halo's image via scripts/modal_train.py; paths are the ntl-halo volume's.
+model_name_or_path: mistralai/Ministral-3-8B-Instruct-2512-BF16
+use_liger_kernel: false
+attn_implementation: sdpa
+dataset: /mnt/halo/data/train_sft.jsonl
+conversation_field: messages
+assistant_message_template: "[/INST]"
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules: '.*language_model\.layers\.\d+\.(self_attn\.(q_proj|k_proj|v_proj|o_proj)|mlp\.(gate_proj|up_proj|down_proj))'
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+num_train_epochs: 5
+learning_rate: 2.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+seed: 0
+max_length: 2048
+packing: false
+output_dir: /mnt/halo/checkpoints/ntl-sft-ministral8b-5ep
+eval_strategy: "no"
+save_strategy: epoch
+save_only_model: true
+logging_steps: 5
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2
