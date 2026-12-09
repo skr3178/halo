@@ -149,7 +149,7 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: ["Smart Buildings simulator and starter kit (Apache-2.0): https://github.com/smart-buildings-2026/starter-kit, commit 1fb75606d12e016463fbc63de704967c5b2bf9d5"]       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["Smart Buildings simulator and starter kit (Apache-2.0): https://github.com/smart-buildings-2026/starter-kit, commit 1fb75606d12e016463fbc63de704967c5b2bf9d5, from the NeurIPS 2026 Smart Buildings competition on Kaggle: https://www.kaggle.com/competitions/neurips-2026-smart-buildings"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
