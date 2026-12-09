@@ -86,6 +86,15 @@ sft_v7 and sft_v8 were served as base + LoRA adapter; the others as merged weigh
 | SMPO v2 merged | 91.0% | 80.7% | 84.9% | 83.5% |
 | Final (blend 0.9) | 92.3% | 81.0% | 87.8% | 83.7% |
 
+## Tool calling (tool_check.py: 32 requests, 6 tools; vLLM with tool calling on, Modal L40S, 9 Dec 2026)
+
+| Model | Right tool, think / nothink | With required arguments | No tool when none needed |
+|---|---|---|---|
+| Base | 24/24 / 23/24 | | |
+| Final (blend 0.9) | 24/24 / 23/24 | 24/24 / 23/24 | 8/8 / 8/8 |
+
+File: `tools/final_tool_check.txt`. The base row is from our earlier check; its file is not in this folder.
+
 ## Clean-checkout reproduction (9 Dec 2026): three runs per side on the test set
 
 `final_eval/repro/`: `git archive` of the pushed commit, Halo's vLLM image, the manifest's command

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building-day planner: Nemotron Nano 4B (Halo)</title>
+<style>
+:root { color-scheme: light; --bg:#fafaf8; --surface:#ffffff; --line:#e3e3df; --text:#191919; --text2:#666666;
+  --model:#257de0; --default:#f47230; --good:#008a17; --bad:#c62828; }
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg:#121212; --surface:#191919; --line:#333333; --text:#efefef; --text2:#9c9c9c;
+    --model:#338ced; --default:#e76624; --good:#0aac23; --bad:#eb6263; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:980px; margin:0 auto; padding:28px 18px 60px; }
+h1 { font-size:1.6rem; margin:0 0 4px; } h2 { font-size:1.1rem; margin:0 0 10px; }
+.sub { color:var(--text2); margin:0 0 18px; }
+.panel { background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px 18px; margin:14px 0; }
+.row { display:flex; gap:12px; flex-wrap:wrap; align-items:end; }
+label { display:block; font-size:.8rem; color:var(--text2); margin-bottom:3px; }
+select, button { font:inherit; padding:7px 10px; border-radius:7px; border:1px solid var(--line); background:var(--surface); color:var(--text); }
+select { min-width:260px; }
+button { background:var(--model); border-color:var(--model); color:#fff; cursor:pointer; }
+button:disabled { opacity:.55; cursor:default; }
+.facts { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:6px 18px; font-size:.92rem; }
+.facts b { font-weight:600; }
+.note { margin-top:10px; padding:8px 12px; border-left:3px solid var(--text2); background:var(--bg); font-size:.92rem; }
+.stat { font-size:2.1rem; font-weight:650; line-height:1.1; }
+.stat small { font-size:.9rem; font-weight:400; color:var(--text2); }
+.badge { display:inline-block; padding:1px 8px; border-radius:10px; font-size:.8rem; border:1px solid currentColor; margin-left:6px; }
+.ok { color:var(--good); } .warn { color:var(--bad); }
+table { border-collapse:collapse; width:100%; font-size:.9rem; }
+th, td { border-bottom:1px solid var(--line); padding:5px 8px; text-align:left; }
+th { color:var(--text2); font-weight:500; }
+td.num { text-align:right; font-variant-numeric:tabular-nums; }
+tr.changed td { font-weight:600; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:760px) { .cols { grid-template-columns:1fr; } }
+.legend span { display:inline-flex; align-items:center; gap:5px; margin-right:14px; font-size:.85rem; color:var(--text2); }
+.sw { width:12px; height:12px; border-radius:3px; display:inline-block; }
+svg text { fill:var(--text2); font-size:11px; }
+.tip { position:fixed; pointer-events:none; background:var(--text); color:var(--bg); padding:3px 7px; border-radius:5px; font-size:.8rem; display:none; }
+.muted { color:var(--text2); font-size:.85rem; }
+#liveStatus { margin-left:10px; color:var(--text2); }
+</style>
+</head>
+<body>
+<main>
+<h1>A 4B model that plans a building's day</h1>
+<p class="sub">Nemotron 3 Nano 4B, post-trained with Halo, reads a building card, tomorrow's weather and an optional
+operator note, and writes ten heating and cooling settings for the day. The Smart Buildings simulator runs the day and
+scores it against the building's default plan (cost = 60% comfort, 20% energy, 20% carbon). These are the 193 test
+days in 18 buildings the model never saw in training.</p>
+
+<div class="panel">
+  <div class="row">
+    <div><label for="bld">Building</label><select id="bld"></select></div>
+    <div><label for="day">Day</label><select id="day"></select></div>
+  </div>
+  <div id="card" style="margin-top:14px"></div>
+</div>
+
+<div class="panel">
+  <div class="row" style="justify-content:space-between">
+    <h2 id="resTitle">Recorded result</h2>
+    <div><button id="liveBtn">Run the model live</button><span id="liveStatus"></span></div>
+  </div>
+  <div id="result"></div>
+</div>
+
+<p class="muted">Honest limits: simulator only, not a real building. The model ignores the operator notes (removing them
+changes nothing), and it is only reliably safe with greedy decoding, which this demo uses. Recorded results are our test
+run (seed 0); a live run asks the model again and simulates the day, which can differ slightly.</p>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const KNOBS = {
+  occ_start_shift_h: ["Occupied mode starts", "h earlier (-) / later (+)"],
+  occ_end_shift_h: ["Occupied mode ends", "h earlier (-) / later (+)"],
+  occ_heat_offset_k: ["Day heating set point", "K above band low"],
+  occ_cool_offset_k: ["Day cooling set point", "K from band high"],
+  night_heat_offset_k: ["Night heating set point", "K offset"],
+  night_cool_offset_k: ["Night cooling set point", "K offset"],
+  hot_water_level: ["Boiler water temperature", "level (-1 to 1)"],
+  recirculation: ["Return air reused", "share (-1 to 1)"],
+  fan_cap: ["Fan pressure limit", "cap (-0.5 to 1)"],
+  gain: ["Air-handler response", "gain (0.2 to 1.5)"],
+};
+const C = k => (k - 273.15).toFixed(1);
+const pct = x => (x >= 0 ? "+" : "") + (100 * x).toFixed(1) + "%";
+const $ = id => document.getElementById(id);
+const tip = $("tip");
+let DATA, ITEMS, current;
+
+function showTip(e, text) { tip.textContent = text; tip.style.display = "block";
+  tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY + 12) + "px"; }
+function hideTip() { tip.style.display = "none"; }
+
+function sparkline(hourly) {
+  const w = 300, h = 70, pad = 18, lo = Math.min(...hourly), hi = Math.max(...hourly), span = Math.max(hi - lo, 1);
+  const x = i => pad + i * (w - 2 * pad) / 23, y = v => h - 14 - (v - lo) / span * (h - 28);
+  const pts = hourly.map((v, i) => `${x(i)},${y(v)}`).join(" ");
+  const iHi = hourly.indexOf(hi), iLo = hourly.indexOf(lo);
+  let s = `<svg width="${w}" height="${h}" role="img" aria-label="Hourly outdoor temperature, ${lo} to ${hi} C">`;
+  s += `<polyline points="${pts}" fill="none" stroke="var(--model)" stroke-width="2" stroke-linejoin="round"/>`;
+  s += `<text x="${x(iHi)}" y="${y(hi) - 4}" text-anchor="middle">${hi}°</text>`;
+  s += `<text x="${x(iLo)}" y="${y(lo) + 13}" text-anchor="middle">${lo}°</text>`;
+  s += `<text x="${pad}" y="${h - 1}">0h</text><text x="${w - pad}" y="${h - 1}" text-anchor="end">23h</text>`;
+  hourly.forEach((v, i) => { s += `<rect x="${x(i) - 6}" y="0" width="12" height="${h}" fill="transparent" data-tip="${i}:00  ${v} °C"/>`; });
+  return s + "</svg>";
+}
+
+function costBars(rows) {   // rows: [{label, def, model}] in simulator cost units; one shared scale
+  const max = Math.max(...rows.flatMap(r => [r.def, r.model]), 1e-9), W = 260;
+  let s = `<div class="legend"><span><i class="sw" style="background:var(--default)"></i>Default plan</span>` +
+          `<span><i class="sw" style="background:var(--model)"></i>Model's plan</span></div>`;
+  s += `<svg width="100%" viewBox="0 0 430 ${rows.length * 44 + 6}" role="img" aria-label="Cost of the day, default plan vs model's plan">`;
+  rows.forEach((r, i) => {
+    const y0 = 6 + i * 44;
+    s += `<text x="0" y="${y0 + 15}">${r.label}</text>`;
+    [["def", "var(--default)", "Default plan"], ["model", "var(--model)", "Model's plan"]].forEach(([k, col, name], j) => {
+      const bw = Math.max(2, r[k] / max * W), yy = y0 + j * 16;
+      s += `<rect x="110" y="${yy + 2}" width="${bw}" height="13" rx="4" fill="${col}" data-tip="${name}, ${r.label}: ${r[k].toFixed(5)}"/>`;
+      s += `<text x="${114 + bw}" y="${yy + 13}">${r[k].toFixed(4)}</text>`;
+    });
+  });
+  return s + "</svg>";
+}
+
+function renderCard(it) {
+  const f = it.facts, w = it.weather, st = it.station[0].toUpperCase() + it.station.slice(1);
+  let s = `<div class="cols"><div><div class="facts">
+    <div><b>${st}</b>, ${it.weekday} ${it.date}${it.holiday ? " (holiday)" : it.work_day ? "" : " (weekend)"}</div>
+    <div>${f.floors} floors, ${f.floor_area_m2.toLocaleString()} m², ${f.rooms} rooms</div>
+    <div>${f.air_handlers} air handlers, ${f.construction.replaceAll("_", " ")}</div>
+    <div>Occupied ${f.occupied_from_h}:00 to ${f.occupied_to_h}:00</div>
+    <div>Comfort band ${C(f.occupied_band_k[0])} to ${C(f.occupied_band_k[1])} °C</div>
+    <div>Humidity ${w.humidity_pct}%, wind ${w.wind_kmh} km/h</div></div>
+    ${it.note ? `<div class="note">Operator note: "${it.note}"</div>` : ""}</div>
+    <div><label>Outdoor temperature tomorrow (°C)</label>${sparkline(w.hourly_c)}</div></div>`;
+  $("card").innerHTML = s;
+}
+
+function renderResult(it, r, live) {
+  const d = it.default, saving = r.savings, unsafe = r.unsafe;
+  let s = `<div class="cols"><div>
+    <div class="stat">${pct(saving)} <small>vs the default plan</small></div>
+    <div style="margin:6px 0 12px">${unsafe ? '<span class="badge warn">⚠ unsafe day</span>' : '<span class="badge ok">✓ safe: rooms within limits</span>'}
+    ${live ? `<span class="muted">generated in ${r.gen_s} s, simulated in ${r.sim_s} s</span>` : ""}</div>`;
+  const bars = [{label: "Total cost", def: d.cost, model: r.cost}];
+  if (live && r.result) {
+    const p = r.result;
+    bars.push({label: "Comfort (60%)", def: 0.6 * Math.max(0, -d.comfort), model: 0.6 * Math.max(0, -p.comfort)});
+    bars.push({label: "Energy (20%)", def: 0.2 * d.energy, model: 0.2 * p.energy});
+    bars.push({label: "Carbon (20%)", def: 0.2 * d.carbon, model: 0.2 * p.carbon});
+  }
+  s += costBars(bars);
+  if (!live) s += `<p class="muted">Untrained base model on this day: ${pct(it.base.savings)}${it.base.unsafe ? " (unsafe)" : ""}.</p>`;
+  s += `</div><div><table><tr><th>Setting</th><th class="num">Default</th><th class="num">Model</th></tr>`;
+  for (const [k, [name, unit]] of Object.entries(KNOBS)) {
+    const dv = DATA.default_plan[k], mv = r.plan[k], ch = Math.abs(dv - mv) > 1e-9;
+    s += `<tr class="${ch ? "changed" : ""}"><td title="${unit}">${name}</td><td class="num">${dv}</td><td class="num">${mv}</td></tr>`;
+  }
+  s += `</table><p class="muted">Bold rows: settings the model changed. Hover a name for its unit.</p></div></div>`;
+  $("result").innerHTML = s;
+}
+
+function select(id) {
+  current = ITEMS.find(i => i.id === id);
+  renderCard(current);
+  $("resTitle").textContent = "Recorded result (our test run)";
+  renderResult(current, {...current.final}, false);
+  $("liveStatus").textContent = "";
+}
+
+function fillDays(b) {
+  const days = ITEMS.filter(i => i.building + "/" + i.station === b);
+  $("day").innerHTML = days.map(i => `<option value="${i.id}">${i.date} ${i.weekday.slice(0, 3)}${i.note ? " + note" : ""}  (${pct(i.final.savings)})</option>`).join("");
+  select(days[0].id);
+}
+
+async function live() {
+  const it = current, btn = $("liveBtn"); btn.disabled = true;
+  const t0 = Date.now(), tick = setInterval(() => {
+    const s = Math.round((Date.now() - t0) / 1000);
+    $("liveStatus").textContent = s < 20 ? `asking the model… ${s} s` : `waking the GPU (up to ~3 min the first time)… ${s} s`;
+  }, 1000);
+  try {
+    const r = await fetch(`api/live?item_id=${encodeURIComponent(it.id)}`, {method: "POST"});
+    if (!r.ok) throw new Error((await r.json()).detail || r.status);
+    const {call_id} = await r.json();
+    for (;;) {
+      await new Promise(res => setTimeout(res, 3000));
+      const p = await (await fetch(`api/live/${call_id}`)).json();
+      if (p.status === "running") continue;
+      if (p.status === "error") throw new Error(p.error);
+      const res = p.result;
+      if (current !== it) return;
+      if (!res.valid || res.error) throw new Error(res.error || "the model's reply was not a valid plan");
+      res.cost = res.result.cost;
+      $("resTitle").textContent = "Live result (just now)";
+      renderResult(it, res, true);
+      $("liveStatus").textContent = "";
+      return;
+    }
+  } catch (e) { $("liveStatus").textContent = "live run failed: " + e.message; }
+  finally { clearInterval(tick); btn.disabled = false; }
+}
+
+document.addEventListener("mousemove", e => { const t = e.target.closest("[data-tip]"); t ? showTip(e, t.dataset.tip) : hideTip(); });
+fetch("demo_data.json").then(r => r.json()).then(d => {
+  DATA = d; ITEMS = d.items;
+  const blds = [...new Map(ITEMS.map(i => [i.building + "/" + i.station, i])).values()];
+  $("bld").innerHTML = blds.map(i => `<option value="${i.building}/${i.station}">${i.station[0].toUpperCase() + i.station.slice(1)}: ${i.facts.floors} floors, ${i.facts.floor_area_m2.toLocaleString()} m², ${i.facts.construction.replaceAll("_", " ")}</option>`).join("");
+  $("bld").onchange = e => fillDays(e.target.value);
+  $("day").onchange = e => select(e.target.value);
+  $("liveBtn").onclick = live;
+  fillDays(blds[0].building + "/" + blds[0].station);
+});
+</script>
+</body>
+</html>
