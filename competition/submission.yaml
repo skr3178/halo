@@ -121,7 +121,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "Modal: simulator search and refinement for the teacher (~37,600 simulated building-days per round), every SFT / SMPO / offline-GRPO run on one B200 in Halo's image, merges on CPU, evaluations on L40S. Nebius Token Factory: openai/gpt-oss-120b wrote the operator-note paraphrases and the general replay prompts. Baseten Model APIs: NVIDIA Nemotron 3.5 Super 120B and Nemotron 3 Ultra 550B as large-model baselines on the same 193 test days (same prompt, reasoning on; ~2.5M output tokens, ~$3.8 of credit; code competition/buildops/modal_baseten_baseline.py, results competition/buildops/results/baseten_baselines): +14.1% and +10.6% savings with 17-18% unsafe days, vs +26.9% and 0% for our 4B model."          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://sangram-kr-rout--buildops-demo-web.us-east.modal.run"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------

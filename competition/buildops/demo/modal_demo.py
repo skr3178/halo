@@ -28,6 +28,7 @@ if not THIRD_PARTY.exists():  # our working copy keeps third_party only in the r
     THIRD_PARTY = B.parent / "HALO_competition" / "competition" / "buildops" / "third_party"
 MODEL = os.environ.get("DEMO_MODEL", "/mnt/halo/checkpoints/buildops-blend90")
 LIVE_RUNS_PER_HOUR = 40
+LIVE_RUNS_PER_DAY = 30  # caps the GPU spend: at most ~30 short L40S wake-ups a day
 
 app = modal.App("buildops-demo")
 volume = modal.Volume.from_name("buildops-halo", version=2)
@@ -134,10 +135,12 @@ def web():
         if item_id not in ids:
             raise HTTPException(404, "unknown building-day")
         hour = time.strftime("%Y%m%d%H", time.gmtime())
-        used = (await limits.get.aio(hour)) or 0
-        if used >= LIVE_RUNS_PER_HOUR:
-            raise HTTPException(429, "live-run limit for this hour reached; the recorded result is shown instead")
+        day = "day" + hour[:8]
+        used, used_day = (await limits.get.aio(hour)) or 0, (await limits.get.aio(day)) or 0
+        if used >= LIVE_RUNS_PER_HOUR or used_day >= LIVE_RUNS_PER_DAY:
+            raise HTTPException(429, "live-run limit reached for now; the recorded result is shown instead")
         await limits.put.aio(hour, used + 1)
+        await limits.put.aio(day, used_day + 1)
         call = await Planner().plan.spawn.aio(item_id)
         return {"call_id": call.object_id}
 
