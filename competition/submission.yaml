@@ -34,7 +34,7 @@ partner_tracks: ["modal", "nebius"]
 title: "Nemotron Nano 4B plans a building's daily heating and cooling: about 27% lower simulated cost than the default schedule, no unsafe days"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Post-trained Nemotron 3 Nano 4B with Halo (LoRA SFT, then SMPO, then a 0.9 weight blend with the base) to write a building's next-day HVAC plan (ten settings on top of its default controller) from a building card, the weather forecast and an optional operator note. The Smart Buildings simulator scores each plan against the building's default plan. Training targets come from a simulator teacher (search, random-forest smoothing, three refinement rounds); SMPO pairs a safe plan against one that blew up on the same day. On 193 test days in 18 unseen buildings the final model saves 26.9% vs -2.7% for the base, with no unsafe day; on pre-registered fresh buildings +30.5% (base -1.2%) and in an unseen climate +24.0% (base -2.2%). General skills stay near the base (IFEval -0.6, GSM8K reasoning-off +9.3 points)."
+description: "Post-trained Nemotron 3 Nano 4B with Halo (LoRA SFT, then SMPO, then a 0.9 weight blend with the base) to write a building's next-day HVAC plan (ten settings on top of its default controller) from a building card, the weather forecast and an optional operator note. The Smart Buildings simulator scores each plan against the building's default plan. Training targets come from a simulator teacher (search, random-forest smoothing, three refinement rounds); SMPO pairs a safe plan against one that blew up on the same day. On 193 test days in 18 unseen buildings the final model saves 26.6% vs -2.5% for the base (mean of 3 runs), with no unsafe day; on pre-registered fresh buildings +30.5% (base -1.2%) and in an unseen climate +24.0% (base -2.2%). General skills stay near the base (IFEval -0.6, GSM8K reasoning-off +9.3 points)."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -57,8 +57,8 @@ run:
   command: "python3 competition/buildops/eval_command.py --model sangramrout/Nemotron-3-Nano-4B-BuildOps --seed 0"       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  hardware: "L40S"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  minutes: 10     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -70,9 +70,9 @@ run:
 result:
   metric: "mean daily savings vs the building's default plan on the test set (193 building-days, 18 unseen buildings); simulated cost = 60% comfort + 20% energy + 20% carbon"        # what you measured, for example "tokens per second per GPU" or "task success"
   unit: "%"
-  baseline: -2.7    # headline number WITHOUT your change (base commit, or the base model)
-  value: 26.9       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
+  baseline: -2.5    # headline number WITHOUT your change (base commit, or the base model)
+  value: 26.6       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
   seed: 0
   conditions: "greedy (temperature 0, top_p 1), reasoning off, one request at a time, vLLM prefix caching off, merged weights, max_tokens 1024; Halo vLLM image vllm-0.32.0-1.3.0"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
@@ -157,7 +157,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/buildops/results", "competition/buildops/eval_data_prereg/PREREGISTRATION.md"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "Claude Opus 5.5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Greedy decoding is not bit-repeatable on every GPU: two runs of the final model on the test set agreed on 30 of 193 plans and differed slightly on the rest; the means were +26.9% and +26.5%, both with no unsafe day. The final model ships greedy because its safety only holds greedy. Model chosen on a separate dev set (115 days); the fresh and shifted sets were hashed before any model ran on them."           # free form: anything else the judges should know
+notes: "Greedy decoding is not always bit-repeatable: of three runs of the final model on the test set (L40S), two gave identical plans (+26.45%) and one differed slightly on most days (+26.9%); none had an unsafe day. Base runs: -2.66%, -2.38%, -2.38%. Seeds 1 and 2 ran from a clean checkout of this commit with the model pulled from the hub, ~10 min per run including vLLM start-up. The final model ships greedy because its safety only holds greedy. Model chosen on a separate dev set (115 days); the fresh and shifted sets were hashed before any model ran on them."           # free form: anything else the judges should know
 limitations: "Simulator only; not tried in a real building. The model ignores the operator notes (removing them changes nothing). Sampled at temperature 0.6 it is unsafe on 3-5% of days. Single-answer savings stay well under what simulator-checked search reaches (+50% with 32 tries). General knowledge not measured; IFEval 0.6 points under the base."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.

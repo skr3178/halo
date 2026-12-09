@@ -1,0 +1,1 @@
+vllm serve sangramrout/Nemotron-3-Nano-4B-BuildOps --port 20987 --max-model-len 16384 --max-num-seqs 64 --gpu-memory-utilization 0.85 --trust-remote-code --mamba_ssm_cache_dtype float32 --reasoning-parser nemotron_v3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --no-enable-prefix-caching

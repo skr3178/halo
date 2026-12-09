@@ -23,13 +23,14 @@ blend with the base model, which keeps general skills near the base. Code: `comp
 ## Result
 
 Mean daily savings vs the building's default plan on the test set (193 building-days, 18 buildings never seen in
-training): base model -2.7%, ours 26.9% (seed 0), with no unsafe day. Conditions: greedy (temperature 0, top_p 1),
+training): base model -2.5%, ours 26.6%, means of 3 runs, with no unsafe day. Conditions: greedy (temperature 0, top_p 1),
 reasoning off, one request at a time, vLLM prefix caching off, merged weights, Halo's vLLM image
 vllm-0.32.0-1.3.0. Pre-registered sets, run once after the model was chosen on dev: fresh buildings +30.5% (base
 -1.2%), unseen climate +24.0% (base -2.2%). Every run, with confidence intervals: `competition/buildops/results/`.
 
-Greedy decoding is not bit-repeatable on every GPU: a second run on the test set changed most plans slightly and gave
-+26.5%, again with no unsafe day.
+Greedy decoding is not always bit-repeatable: of the three runs of our model, two gave identical plans (+26.45%) and
+one differed slightly on most days (+26.9%). Base runs: -2.66%, -2.38%, -2.38%. Two runs per side came from a clean
+checkout of this commit with the model pulled from the hub: ~10 min per run on one L40S, vLLM start-up included.
 
 ## How to reproduce
 
@@ -37,7 +38,7 @@ Greedy decoding is not bit-repeatable on every GPU: a second run on the test set
 python3 competition/buildops/eval_command.py --model sangramrout/Nemotron-3-Nano-4B-BuildOps --seed 0
 ```
 
-One GPU, in Halo's vLLM image; the command starts vLLM itself (or uses `VLLM_SERVER_URL`). Run it with
+One GPU (we measured on an L40S, ~10 min per run), in Halo's vLLM image; the command starts vLLM itself (or uses `VLLM_SERVER_URL`). Run it with
 `--model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` for the base. Training, from the published data:
 `bash competition/buildops/final_recipe.sh` in Halo's image (SFT, merge, SMPO, merge, blend; seed 0; one GPU).
 Model: https://huggingface.co/sangramrout/Nemotron-3-Nano-4B-BuildOps. Training data:

@@ -85,3 +85,17 @@ sft_v7 and sft_v8 were served as base + LoRA adapter; the others as merged weigh
 | SFT v7 | 92.7% | 80.7% | 86.3% | 84.3% |
 | SMPO v2 merged | 91.0% | 80.7% | 84.9% | 83.5% |
 | Final (blend 0.9) | 92.3% | 81.0% | 87.8% | 83.7% |
+
+## Clean-checkout reproduction (9 Dec 2026): three runs per side on the test set
+
+`final_eval/repro/`: `git archive` of the pushed commit, Halo's vLLM image, the manifest's command
+(`eval_command.py --model <hub id> --seed <s>`, starting vLLM itself), model pulled from the hub; one L40S
+(buildops/modal_repro.py). With seed 0 from the final evaluation above:
+
+| Model | Seed 0 | Seed 1 | Seed 2 | Mean | Unsafe |
+|---|---|---|---|---|---|
+| Final | +26.90% | +26.45% | +26.45% | **+26.6%** | 0 / 0 / 0 |
+| Base | -2.66% | -2.38% | -2.38% | **-2.5%** | 2 / 3 / 3 days |
+
+Final seeds 1 and 2 gave identical plans on all 193 days, as did base seeds 1 and 2; seed 0 differed slightly on most
+days. Wall time per run ~10 min (vLLM start-up 1-3 min, generation and simulation ~6-7 min).

@@ -1,0 +1,1 @@
+vllm serve nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16 --port 30147 --max-model-len 16384 --max-num-seqs 64 --gpu-memory-utilization 0.85 --trust-remote-code --mamba_ssm_cache_dtype float32 --reasoning-parser nemotron_v3 --enable-auto-tool-choice --tool-call-parser qwen3_coder --no-enable-prefix-caching
