@@ -138,7 +138,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -150,15 +150,15 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["Smart Buildings simulator and starter kit (Apache-2.0): https://github.com/smart-buildings-2026/starter-kit, commit 1fb75606d12e016463fbc63de704967c5b2bf9d5, from the NeurIPS 2026 Smart Buildings competition on Kaggle: https://www.kaggle.com/competitions/neurips-2026-smart-buildings"]       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/sangramrout/buildops-nemotron-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["competition/buildops/results", "competition/buildops/eval_data_prereg/PREREGISTRATION.md"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "Claude Opus 5.5"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "Greedy decoding is not always bit-repeatable: of three runs of the final model on the test set (L40S), two gave identical plans (+26.45%) and one differed slightly on most days (+26.9%); none had an unsafe day. Base runs: -2.66%, -2.38%, -2.38%. Seeds 1 and 2 ran from a clean checkout of this commit with the model pulled from the hub, ~10 min per run including vLLM start-up. The final model ships greedy because its safety only holds greedy. Model chosen on a separate dev set (115 days); the fresh and shifted sets were hashed before any model ran on them."           # free form: anything else the judges should know
-limitations: "Simulator only; not tried in a real building. The model ignores the operator notes (removing them changes nothing). Sampled at temperature 0.6 it is unsafe on 3-5% of days. Single-answer savings stay well under what simulator-checked search reaches (+50% with 32 tries). General knowledge not measured; IFEval 0.6 points under the base."     # free form: where it does not help, what it costs, what you did not test
+notes: "Greedy decoding is not always bit-repeatable: of three runs of the final model on the test set (L40S), two gave identical plans (+26.45%) and one differed slightly on most days (+26.9%); none had an unsafe day. Base runs: -2.66%, -2.38%, -2.38%. Seeds 1 and 2 ran from a clean checkout of this commit with the model pulled from the hub, ~10 min per run including vLLM start-up. The final model ships greedy because its safety was measured greedy. Model chosen on a separate dev set (115 days); the fresh and shifted sets were hashed before any model ran on them."           # free form: anything else the judges should know
+limitations: "Simulator only; not tried in a real building. The model ignores the operator notes (removing them changes nothing). Its safety was measured with greedy decoding only; sampled at temperature 0.6, the SMPO model it blends was unsafe on 3.5% of dev days. Single-answer savings stay well under what simulator-checked search reaches (+50% with 32 tries). General knowledge not measured; IFEval 0.6 points under the base."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

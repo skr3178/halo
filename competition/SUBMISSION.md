@@ -56,7 +56,8 @@ commit 1fb75606d12e016463fbc63de704967c5b2bf9d5.
 ## Limits
 
 Simulator only; not tried in a real building. The model ignores the operator notes (removing them changes nothing).
-Sampled at temperature 0.6 it is unsafe on 3-5% of days, so it ships greedy. Single-answer savings stay well under
+Its safety was measured with greedy decoding only (sampled at temperature 0.6, the SMPO model it blends was unsafe
+on 3.5% of dev days), so it ships greedy. Single-answer savings stay well under
 what simulator-checked search reaches (+50% with 32 tries). General knowledge not measured; IFEval 0.6 points under
 the base.
 
