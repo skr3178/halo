@@ -95,6 +95,31 @@ sft_v7 and sft_v8 were served as base + LoRA adapter; the others as merged weigh
 
 File: `tools/final_tool_check.txt`. The base row is from our earlier check; its file is not in this folder.
 
+## Large-model baselines on Baseten (9 Dec 2026): NVIDIA's big Nemotrons, prompted, on the same 193 test days
+
+NVIDIA Nemotron 3.5 Super (120B-A12B) and Nemotron 3 Ultra (550B-A55B) on Baseten Model APIs, given the exact prompt
+our model gets, reasoning on, NVIDIA's recommended sampling for reasoning (T 0.6, top_p 0.95), up to 32,768 tokens,
+one answer per day. Every plan simulated as for our model (`modal_baseten_baseline.py`: judge_eval.py on a Modal CPU
+container, pointed at Baseten's OpenAI-compatible endpoint). All 193 answers valid for both; none cut off.
+
+| Model | Mean savings [95% CI] | Unsafe = -100% [95% CI] | Unsafe [Wilson 95%] | Better / worse / same | Output tokens per answer |
+|---|---|---|---|---|---|
+| Nemotron 3.5 Super 120B | +14.1% [+7.4, +21.6] | -6.9% [-16.3, +1.7] | 18.1% [13.3, 24.2] | 110 / 47 / 36 | 7,366 |
+| Nemotron 3 Ultra 550B | +10.6% [+2.6, +18.1] | -6.7% [-17.9, +2.2] | 17.1% [12.4, 23.0] | 111 / 50 / 32 | 5,729 |
+| Our final model (s0) | +26.9% [+20.5, +33.5] | +26.9% [+20.3, +33.7] | 0.0% [0.0, 2.0] | 143 / 26 / 24 | short JSON, no reasoning |
+| Base Nano 4B (s0) | -2.7% [-5.6, -0.4] | -3.3% [-6.0, -1.0] | 1.0% [0.3, 3.7] | 3 / 10 / 180 | |
+
+Paired with our final model on the same days (CI resamples buildings):
+
+| Model | Diff in savings [95% CI] | Diff, unsafe = -100% [95% CI] | Unsafe only in this model / only in ours | McNemar p |
+|---|---|---|---|---|
+| Nemotron 3.5 Super 120B | -12.8 pts [-20.0, -5.0] | -33.8 pts [-41.5, -26.4] | 35 / 0 | 5.8e-11 |
+| Nemotron 3 Ultra 550B | -16.3 pts [-25.4, -7.7] | -33.6 pts [-44.4, -24.6] | 33 / 0 | 2.3e-10 |
+
+Files: `baseten_baselines/<model>/` (rows.jsonl without the reasoning text; rows_with_reasoning.jsonl.gz with it;
+summary.json) and `baseten_baselines/uncertainty_vs_final.json`. Not tried: prompt engineering for the big models,
+greedy decoding for them, or several samples per day.
+
 ## Clean-checkout reproduction (9 Dec 2026): three runs per side on the test set
 
 `final_eval/repro/`: `git archive` of the pushed commit, Halo's vLLM image, the manifest's command

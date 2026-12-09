@@ -7,7 +7,7 @@ update this file in the same commit as the manifest, and state no number here th
 
 - Track: ft-nemotron
 - Model: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
-- Best-use tracks: modal, nebius
+- Best-use tracks: modal, nebius, baseten
 - Team lead: @skr3178
 - Branch of the public fork that holds the final code: work
 
@@ -27,6 +27,10 @@ training): base model -2.5%, ours 26.6%, means of 3 runs, with no unsafe day. Co
 reasoning off, one request at a time, vLLM prefix caching off, merged weights, Halo's vLLM image
 vllm-0.32.0-1.3.0. Pre-registered sets, run once after the model was chosen on dev: fresh buildings +30.5% (base
 -1.2%), unseen climate +24.0% (base -2.2%). Every run, with confidence intervals: `competition/buildops/results/`.
+
+Large-model baselines on Baseten Model APIs, same prompt and test days, reasoning on: NVIDIA Nemotron 3.5 Super 120B
++14.1% and Nemotron 3 Ultra 550B +10.6%, each with 17-18% unsafe days, against +26.9% and 0% for our model on the
+same run (`competition/buildops/results/baseten_baselines/`).
 
 Greedy decoding is not always bit-repeatable: of the three runs of our model, two gave identical plans (+26.45%) and
 one differed slightly on most days (+26.9%). Base runs: -2.66%, -2.38%, -2.38%. Two runs per side came from a clean

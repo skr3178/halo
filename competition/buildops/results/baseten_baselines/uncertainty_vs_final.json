@@ -1,0 +1,172 @@
+{
+ "runs": [
+  {
+   "run": "results/baseten_baselines/nemotron35_super120b_test",
+   "n": 193,
+   "buildings": 18,
+   "mean_savings": 0.14054298965007958,
+   "mean_savings_ci": [
+    0.07412200253786012,
+    0.21599260837274586
+   ],
+   "penalised": -0.06869785077977593,
+   "penalised_ci": [
+    -0.16317656092790953,
+    0.01651707882083555
+   ],
+   "unsafe": 35,
+   "unsafe_rate": 0.18134715025906736,
+   "unsafe_wilson": [
+    0.13338141564559736,
+    0.24175022227741577
+   ],
+   "unsafe_cluster_ci": [
+    0.11822660098522167,
+    0.25714703425229735
+   ],
+   "improved": 110,
+   "worse": 47,
+   "same": 36
+  },
+  {
+   "run": "results/baseten_baselines/nemotron3_ultra550b_test",
+   "n": 193,
+   "buildings": 18,
+   "mean_savings": 0.1059334009499553,
+   "mean_savings_ci": [
+    0.02588329446308439,
+    0.18136464940780406
+   ],
+   "penalised": -0.06693751134643044,
+   "penalised_ci": [
+    -0.17862144744864755,
+    0.022430661555013203
+   ],
+   "unsafe": 33,
+   "unsafe_rate": 0.17098445595854922,
+   "unsafe_wilson": [
+    0.1244192681332196,
+    0.23039144744582643
+   ],
+   "unsafe_cluster_ci": [
+    0.11386138613861387,
+    0.24712805114296782
+   ],
+   "improved": 111,
+   "worse": 50,
+   "same": 32
+  },
+  {
+   "run": "results/final_eval/final_test_greedy_s0",
+   "n": 193,
+   "buildings": 18,
+   "mean_savings": 0.2689887375115919,
+   "mean_savings_ci": [
+    0.20475602452163782,
+    0.33522563539301437
+   ],
+   "penalised": 0.2689887375115919,
+   "penalised_ci": [
+    0.20323261632358458,
+    0.33689789314935853
+   ],
+   "unsafe": 0,
+   "unsafe_rate": 0.0,
+   "unsafe_wilson": [
+    0.0,
+    0.019515496903589648
+   ],
+   "unsafe_cluster_ci": [
+    0.0,
+    0.0
+   ],
+   "improved": 143,
+   "worse": 26,
+   "same": 24
+  },
+  {
+   "run": "results/final_eval/base_test_greedy_s0",
+   "n": 193,
+   "buildings": 18,
+   "mean_savings": -0.02658979655309102,
+   "mean_savings_ci": [
+    -0.055614695400196514,
+    -0.004098471855688271
+   ],
+   "penalised": -0.0327145597152381,
+   "penalised_ci": [
+    -0.06017359601008646,
+    -0.00951975290934035
+   ],
+   "unsafe": 2,
+   "unsafe_rate": 0.010362694300518135,
+   "unsafe_wilson": [
+    0.0028464398989013484,
+    0.036989979348655354
+   ],
+   "unsafe_cluster_ci": [
+    0.0,
+    0.024752475247524754
+   ],
+   "improved": 3,
+   "worse": 10,
+   "same": 180
+  }
+ ],
+ "paired": [
+  {
+   "run": "results/baseten_baselines/nemotron35_super120b_test",
+   "vs": "results/final_eval/final_test_greedy_s0",
+   "n": 193,
+   "diff_savings": -0.12844574786151233,
+   "diff_savings_ci": [
+    -0.20017352030136792,
+    -0.049685723252056196
+   ],
+   "diff_penalised": -0.33768658829136783,
+   "diff_penalised_ci": [
+    -0.415431788375838,
+    -0.26432717159453434
+   ],
+   "unsafe_only_run": 35,
+   "unsafe_only_base": 0,
+   "mcnemar_p": 5.820766091346741e-11
+  },
+  {
+   "run": "results/baseten_baselines/nemotron3_ultra550b_test",
+   "vs": "results/final_eval/final_test_greedy_s0",
+   "n": 193,
+   "diff_savings": -0.16305533656163662,
+   "diff_savings_ci": [
+    -0.25359691940322865,
+    -0.07657002216095281
+   ],
+   "diff_penalised": -0.3359262488580223,
+   "diff_penalised_ci": [
+    -0.4443070574181558,
+    -0.24570291280514805
+   ],
+   "unsafe_only_run": 33,
+   "unsafe_only_base": 0,
+   "mcnemar_p": 2.3283064365386963e-10
+  },
+  {
+   "run": "results/final_eval/base_test_greedy_s0",
+   "vs": "results/final_eval/final_test_greedy_s0",
+   "n": 193,
+   "diff_savings": -0.295578534064683,
+   "diff_savings_ci": [
+    -0.36095992402575616,
+    -0.23259935479770194
+   ],
+   "diff_penalised": -0.30170329722683004,
+   "diff_penalised_ci": [
+    -0.3666110208791127,
+    -0.2375146258946878
+   ],
+   "unsafe_only_run": 2,
+   "unsafe_only_base": 0,
+   "mcnemar_p": 0.5
+  }
+ ]
+}

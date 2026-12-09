@@ -37,8 +37,11 @@ def ask(base_url: str, model: str, item: dict, seed: int, temperature: float, to
         thinking: bool, timeout: float = 600) -> dict:
     body = {"model": model, "messages": task.messages(item), "temperature": temperature, "top_p": top_p,
             "max_tokens": max_tokens, "seed": seed, "chat_template_kwargs": {"enable_thinking": thinking}}
+    headers = {"Content-Type": "application/json"}
+    if os.environ.get("EVAL_API_KEY"):  # a hosted OpenAI-compatible endpoint (the Baseten baselines); unset for vLLM
+        headers["Authorization"] = "Bearer " + os.environ["EVAL_API_KEY"]
     req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json"})
+                                 headers=headers)
     t0 = time.time()
     for attempt in range(3):
         try:
