@@ -38,7 +38,7 @@ gpu_image = (
                   'python3 -m pip install --break-system-packages "modal==1.7.0"')
     .env({"HF_HOME": "/mnt/halo/hf"})
     .add_local_dir(str(B), "/work/buildops",
-                   ignore=[f"{d}/**" for d in ("runs", "results", "eval_data_prereg", "demo", "halo_image",
+                   ignore=[f"{d}/**" for d in ("runs", "results", "eval_data_prereg", "demo",
                                                  "third_party", "**/__pycache__")] + ["runs", "results", "demo"])
     .add_local_dir(str(THIRD_PARTY), "/work/buildops/third_party")
 )
