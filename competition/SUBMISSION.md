@@ -46,7 +46,9 @@ One GPU (we measured on an L40S, ~10 min per run), in Halo's vLLM image; the com
 `--model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` for the base. Training, from the published data:
 `bash competition/buildops/final_recipe.sh` in Halo's image (SFT, merge, SMPO, merge, blend; seed 0; one GPU).
 Model: https://huggingface.co/sangramrout/Nemotron-3-Nano-4B-BuildOps. Training data:
-https://huggingface.co/datasets/sangramrout/buildops-nemotron-train.
+https://huggingface.co/datasets/sangramrout/buildops-nemotron-train. Writeup:
+https://huggingface.co/spaces/sangramrout/buildops-nemotron-writeup. X post:
+https://x.com/skr3178/status/2130658149053124649.
 
 ## What it builds on
 
