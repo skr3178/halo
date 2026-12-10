@@ -1,0 +1,39 @@
+{
+ "rule": "lowest mean val band-gap MAE over 3 runs; tie within 0.001 eV -> later epoch",
+ "epochs": [
+  {
+   "epoch": 1,
+   "checkpoint": "/mnt/halo/checkpoints/matbench-gptoss-sft-v3/checkpoint-663",
+   "eval_tag": "v3e2",
+   "val_gap_mae_runs": [
+    0.3062,
+    0.309,
+    0.3086
+   ],
+   "val_gap_mae_mean": 0.3079
+  },
+  {
+   "epoch": 2,
+   "checkpoint": "/mnt/halo/checkpoints/matbench-gptoss-sft-v3/checkpoint-1326",
+   "eval_tag": "v3e1",
+   "val_gap_mae_runs": [
+    0.2856,
+    0.2856,
+    0.2838
+   ],
+   "val_gap_mae_mean": 0.285
+  }
+ ],
+ "chosen": {
+  "epoch": 2,
+  "checkpoint": "/mnt/halo/checkpoints/matbench-gptoss-sft-v3/checkpoint-1326",
+  "eval_tag": "v3e1",
+  "val_gap_mae_runs": [
+   0.2856,
+   0.2856,
+   0.2838
+  ],
+  "val_gap_mae_mean": 0.285
+ },
+ "hf_repo": "sangramrout/gpt-oss-20b-Halo-BandGap"
+}

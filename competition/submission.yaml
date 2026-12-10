@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-gpt-oss"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,10 +31,10 @@ track: ""
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "gpt-oss-20b learns experimental band gaps: 67% lower error on Matbench, 3x lower on unseen literature compounds"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "LoRA SFT of gpt-oss-20b with Halo on Matbench's four formula-only tasks (band gap, metal, glass, steels). Each prompt gives the composition, computed band gaps from four open DFT databases, and the measured values of the 10 most similar training compounds; 9,113 text-mined literature band gaps (Dong & Cole 2022) add training rows, and 2,268 of the base model's own answers to general prompts are replayed to protect general skills. On Matbench expt_gap (split 0 test) the error falls from 0.784 to 0.262 eV, and on 451 held-out literature compounds from 1.89 to 0.61 eV."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -55,9 +55,9 @@ base_commit: ""
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
+  config: "competition/matbench_bandgap/configs/matbench-gptoss-sft-v3.yaml"        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "H100"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,18 +68,27 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "band-gap mean absolute error, Matbench expt_gap split-0 test (921 compounds)"        # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "eV (lower is better)"
+  baseline: 0.784    # headline number WITHOUT your change (base commit, or the base model)
+  value: 0.262       # the same WITH it
+  repeats: 3     # how many times you measured each side. At least 3.
+  seed: 0
+  conditions: "same prompt and gpt-oss multiturn template for both models, vLLM 0.32 (Halo image), greedy, max 32 tokens, request seeds 0-2"    # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "Matbench expt_gap test, MAE eV (lower)", baseline: 0.784, value: 0.262}
+    - {label: "Matbench expt_is_metal test, ROC AUC (higher)", baseline: 0.948, value: 0.993}
+    - {label: "Matbench glass test, ROC AUC (higher)", baseline: 0.827, value: 0.939}
+    - {label: "Matbench steels test, MAE MPa (lower; 63 steels, not significant)", baseline: 115.0, value: 114.9}
+    - {label: "Fresh literature set (139), band-gap MAE eV (lower)", baseline: 1.757, value: 0.468}
+    - {label: "Blind literature set (451), band-gap MAE eV (lower)", baseline: 1.887, value: 0.611}
+    - {label: "General check IFEval prompt accuracy, reasoning on (higher)", baseline: 0.798, value: 0.769}
+    - {label: "General check GSM8K accuracy, reasoning on (higher)", baseline: 0.943, value: 0.940}
+  # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +111,15 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "sangramrout/gpt-oss-20b-Halo-BandGap"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "competition/matbench_bandgap/configs/matbench-gptoss-sft-v3.yaml"            # path of the Halo config you trained with
+  command: "halo launch sft competition/matbench_bandgap/configs/matbench-gptoss-sft-v3.yaml"  # the training command you ran. Its seed goes in result.seed.
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
+  dataset_code: "competition/matbench_bandgap/scripts/build_v2.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_data: "competition/matbench_bandgap/eval_data"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -156,10 +165,10 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}]  # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "DRAFT 10 Dec. Value = epoch 1 (checkpoint-663, repo main); epoch 2 (checkpoint-1326) is on branch epoch2. The pre-registered rule (lowest validation MAE) picks epoch 2 (0.285 vs 0.308 eV); epoch 1 is shipped because epoch 2 loses 9.0 points of IFEval (95% CI -12.9..-5.1) while epoch 1 shows no significant drop. TODO: confirm epoch, eval_command, dataset, writeup."  # free form: anything else the judges should know
+limitations: "Steels (63 test steels) shows no significant change. The fresh set guided the data choice (v2b), so the blind set is the clean held-out number. Prompts use computed DFT band gaps and literature values, so this is not comparable with Matbench formula-only leaderboard entries. Only split 0 was trained for this entry."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "openai/gpt-oss-20b", base_weights: "unsloth/gpt-oss-20b-BF16"}  # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}

@@ -1,0 +1,67 @@
+# Halo final (v3): v2b data (4 computed-gap hints + Dong & Cole literature gaps) with a 451-compound held-out
+# literature pool (build_v2.py --holdout) + general replay rows (assemble_v3.py). 2 epochs, seed 0.
+# Hopper run (H100): live sinks need flex_attention there (FA4 is Blackwell-only; Halo gpt-oss cookbook), and the
+# batch is 8 x 4 in place of 16 x 2 (same 32 rows per step) to fit 80 GB.
+# Matbench entry, SFT v1: gpt-oss-20b LoRA on one B200 (Halo 1.3.0 image).
+# Data: scripts/build_sft.py -> sft_v1/train.jsonl (10,280 rows: expt_gap, expt_is_metal, glass, steels, fold-0 train,
+# test compositions removed, 10% val slice held out). Prompt = formula + Materials Project PBE hint + 10 similar
+# training compounds. Follows Halo's gpt-oss notes: multiturn template with the final-channel completion marker
+# (completion-only masking trains the answer), live attention sinks (reset_sinks: false; sinks-off serves garbage),
+# FA4 on Blackwell, BF16 mirror so the merge works, merged save so vLLM serves it with no merge step.
+
+# --- Model ---
+model_name_or_path: unsloth/gpt-oss-20b-BF16
+attn_implementation: flex_attention
+reset_sinks: false
+model_init_kwargs:
+  output_router_logits: true
+  router_aux_loss_coef: 0.001
+
+# --- Dataset ---
+dataset: /mnt/halo/data/matbench_sft_v3_train.jsonl
+conversation_field: messages
+chat_template: /mnt/halo/data/gpt-oss-multiturn.jinja
+force_chat_template: true
+assistant_message_template: <|start|>assistant<|channel|>final<|message|>
+
+# --- Parallelism: one GPU ---
+expert_parallel_size: 1
+
+# --- LoRA: attention + expert projections (router and embeddings frozen) ---
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_up_proj
+- down_proj
+merge_expert_lora_on_save: true
+
+# --- Training ---
+packing: false
+max_length: 1024
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+num_train_epochs: 2
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 20
+seed: 0
+
+# --- Output ---
+output_dir: /mnt/halo/checkpoints/matbench-gptoss-sft-v3
+eval_strategy: "no"
+save_strategy: epoch
+save_total_limit: 3
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 10
+logging_first_step: true
+report_to: none
+remove_unused_columns: false
+dataloader_num_workers: 2

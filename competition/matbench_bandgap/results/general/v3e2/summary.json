@@ -1,0 +1,22 @@
+{
+ "m/think": {
+  "gsm8k_acc": 0.94,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.7686,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.8186,
+  "cut_at_max_tokens": 21,
+  "errors": 0,
+  "seconds": 280
+ },
+ "m/nothink": {
+  "gsm8k_acc": 0.9,
+  "gsm8k_n": 300,
+  "ifeval_prompt_acc": 0.7078,
+  "ifeval_n": 510,
+  "ifeval_instruction_acc": 0.7752,
+  "cut_at_max_tokens": 6,
+  "errors": 0,
+  "seconds": 108
+ }
+}

@@ -1,45 +1,60 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
+<!-- DRAFT 10 Dec 2026, private. Numbers match submission.yaml. Open items are marked TODO. -->
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-gpt-oss
+- Model: openai/gpt-oss-20b (trained from the BF16 copy unsloth/gpt-oss-20b-BF16)
+- Best-use tracks: none <!-- TODO: modal if the Modal-run phases are disclosed in the writeup -->
+- Team lead: @skr3178
+- Branch of the public fork that holds the final code: <!-- TODO -->
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+gpt-oss-20b is post-trained with Halo (LoRA SFT, r 16, attention + expert projections) to predict experimental
+properties of inorganic materials from the chemical formula: Matbench's four formula-only tasks (band gap, metal or
+not, metallic-glass formation, steel yield strength). Each prompt gives the composition, the computed band gaps that
+four open DFT databases report for it (Materials Project, Alexandria, SNUMAT, JARVIS), and the measured values of the
+10 most similar training compounds. 9,113 text-mined literature band gaps (Dong & Cole 2022) add training rows, and
+2,268 of the base model's own answers to general prompts are mixed in to protect general skills. The untrained model
+answers with large errors; the tuned model answers in 2-4 tokens.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Band-gap MAE on Matbench expt_gap, split-0 test (921 compounds): **0.784 eV untrained → 0.262 eV tuned** (−67%).
+Same prompt and gpt-oss multiturn template for both, vLLM 0.32 in the Halo image, greedy, 32 tokens, 3 runs
+(request seeds 0-2), 1 x H100, training seed 0.
+
+- Matbench expt_is_metal test, ROC AUC: 0.948 → 0.993
+- Matbench glass test, ROC AUC: 0.827 → 0.939
+- Matbench steels test, MAE: 115.0 → 114.9 MPa (63 steels; no significant change)
+- Fresh literature compounds (139), band-gap MAE: 1.757 → 0.468 eV
+- Blind literature compounds (451, never used for any choice), band-gap MAE: 1.887 → 0.611 eV
+- General check, reasoning on: IFEval 0.798 → 0.769, GSM8K 0.943 → 0.940 (neither drop significant); tool use unchanged
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+# TODO: eval_command (scores a model on eval_data, 3 seeds); tested from a clean checkout before release
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+Training: `halo launch sft competition/matbench_bandgap/configs/matbench-gptoss-sft-v3.yaml` in the Halo
+hopper-1.3.0 image, 1 x H100, 45 min (2 epochs, 1,326 steps). Data: `scripts/build_v2.py --hints all --dc --holdout`
+then `scripts/assemble_v3.py`; the rebuild reproduces the training file byte for byte.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+Matbench v0.1 data (Dunn et al. 2020); Dong & Cole (2022) text-mined band gaps; computed band gaps from Materials
+Project, Alexandria, SNUMAT and JARVIS; GSM8K and IFEval prompts for the general check. <!-- TODO: licence check -->
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Steels is too small (63 test steels) to show an effect. The prompts use computed DFT gaps and literature values, so
+the scores are not comparable with Matbench's formula-only leaderboard. Only split 0 was trained. The pre-registered
+epoch rule picked epoch 2 (validation MAE 0.285 vs 0.308 eV); epoch 1 is shipped because epoch 2 loses 9 points of
+IFEval.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: <!-- TODO: @skr3178, date -->

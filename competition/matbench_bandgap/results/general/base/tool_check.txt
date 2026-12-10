@@ -1,0 +1,2 @@
+m          think    right tool 22/24 | with required arguments 22/24 | no tool when none needed 8/8 | errors 0
+m          nothink  right tool 22/24 | with required arguments 22/24 | no tool when none needed 8/8 | errors 0

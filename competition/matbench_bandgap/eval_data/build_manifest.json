@@ -1,0 +1,58 @@
+{
+  "variant": {
+    "hints": "all",
+    "dc": true,
+    "hurdle": false
+  },
+  "tasks": {
+    "expt_gap": {
+      "train": 2626,
+      "extra_dong_cole": 8662,
+      "val": 289,
+      "dropped_as_test_overlap": 768
+    },
+    "expt_is_metal": {
+      "train": 2861,
+      "extra_dong_cole": 0,
+      "val": 320,
+      "dropped_as_test_overlap": 755
+    },
+    "glass": {
+      "train": 4544,
+      "extra_dong_cole": 0,
+      "val": 0,
+      "dropped_as_test_overlap": 0
+    },
+    "steels": {
+      "train": 249,
+      "extra_dong_cole": 0,
+      "val": 0,
+      "dropped_as_test_overlap": 0
+    }
+  },
+  "leak_train_vs_test": 0,
+  "leak_train_vs_fresh": 0,
+  "fresh": {
+    "n": 139,
+    "pool": 139,
+    "rule": ">=3 DOIs, spread <=0.3 eV, not in Zhuo raw or Matbench"
+  },
+  "blind": {
+    "n": 451,
+    "rule": "exactly 2 DOIs, spread <=0.3 eV, not in Zhuo raw or Matbench"
+  },
+  "leak_train_vs_blind": 0,
+  "dong_cole_train_available": 8662,
+  "train_total": 18942,
+  "sha256": {
+    "blind_expt_gap.jsonl": "5bcd2067dee4bf73a9e6c834b307673df51e946d9afc4a6a2f3b05b19001e404",
+    "fresh_expt_gap.jsonl": "69802ac25f990978eca2f808f498906249f87b728504a690605e6c3cdd6adde4",
+    "test_expt_gap.jsonl": "034b54d4f7a3a29927a06083aa938db57dbbd2b9aa1abb585ef45b86d6d70066",
+    "test_expt_is_metal.jsonl": "1d4c4ce5dc4ec4ad5ca42e5d2c5f0a860b63611ea89def02ce90c411a390e086",
+    "test_glass.jsonl": "0ef77317523181299aa99db1a6499124da115d447a759d18c26b9b3ba00682ae",
+    "test_steels.jsonl": "c88be282d5497ae78710f91e14412b2386bbf76e4965721ac8980c307f51db8c",
+    "train.jsonl": "f9c092a13ed7355b5d9046ef54c4b83bf31e0edd25be80a95468fabdc1ca9c8c",
+    "val_expt_gap.jsonl": "165a78ef6d698b7a2d9c4eda060f9c9ce223c01aa008219c26d26b66b03f708a",
+    "val_expt_is_metal.jsonl": "ee280b7cd753db104f3651dfd3cc2a199ebc1501feb938075727979015d5c62b"
+  }
+}
