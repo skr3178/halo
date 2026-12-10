@@ -123,9 +123,16 @@ leaderboard) is submitted to Matbench separately:
 
 ### 5.1 Evaluate
 
+In the Halo vLLM image, one GPU, for each model and seed:
+
 ```bash
-# TODO: eval_command, tested from a clean checkout
+python3 competition/matbench_bandgap/scripts/eval_command.py --model sangramrout/gpt-oss-20b-Halo-BandGap --seed 0
+python3 competition/matbench_bandgap/scripts/eval_command.py --model unsloth/gpt-oss-20b-BF16 --seed 0
 ```
+
+It serves the model with Halo's gpt-oss multiturn template (or uses `VLLM_SERVER_URL`), runs the six eval sets in
+`eval_data/`, and prints one JSON line; the headline is `expt_gap_test_mae`. <!-- TODO: minutes on H100, measured
+from a clean checkout -->
 
 ### 5.2 Train
 
@@ -138,18 +145,22 @@ training file byte for byte.
 
 ## 6. Third-party models and data
 
-<!-- TODO: licence check of each before release -->
-- openai/gpt-oss-20b, trained from the BF16 copy unsloth/gpt-oss-20b-BF16
-- Matbench v0.1 (Dunn et al. 2020)
-- Dong & Cole (2022), text-mined band gap database
-- Computed band gaps: Materials Project (CC BY 4.0), Alexandria, SNUMAT, JARVIS-DFT (NIST)
-- Replay prompts from our main Halo entry: written by openai/gpt-oss-120b via Nebius Token Factory, plus
-  HuggingFaceH4/ultrachat_200k; GSM8K and IFEval for the general check
+| Source | Used for | Licence |
+|---|---|---|
+| openai/gpt-oss-20b (BF16 copy unsloth/gpt-oss-20b-BF16) | base model | Apache 2.0 |
+| Matbench v0.1 (Dunn et al. 2020), from Zhuo et al. 2018 | training rows, test sets | MIT (Matbench) |
+| Dong & Cole (2022), text-mined band gaps, figshare 14079863 | training rows, Fresh and Blind sets | paper CC BY 4.0; <!-- TODO: figshare data licence (page blocks automated reads) --> |
+| Materials Project | computed-gap hints | CC BY 4.0 |
+| Alexandria (Schmidt et al.) | computed-gap hints (SCAN) | CC BY 4.0 |
+| SNUMAT (Kim et al. 2020) | computed-gap hints (HSE06) | <!-- TODO: confirm on figshare 35001967 --> |
+| JARVIS-DFT (NIST) | computed-gap hints (TBmBJ) | NIST <!-- TODO: confirm data terms --> |
+| Replay prompts from our main Halo entry: openai/gpt-oss-120b via Nebius Token Factory, HuggingFaceH4/ultrachat_200k | general replay | Apache 2.0; MIT |
+| GSM8K, IFEval | general check only | MIT; Apache 2.0 |
 
 ## 7. Platforms used
 
-<!-- TODO: exact figures from the billing pages -->
-- **Modal:** the model probe, all earlier training rounds (one B200 each) and their evaluations; about $34 of credits.
-- **NVIDIA Brev (MassedCompute H100):** the final training run and all of its evaluations; about $55 of credits,
-  including about 12 hours idle after a monitoring script stopped.
-- **Nebius Token Factory:** the replay prompts (shared with our main entry).
+- **Modal:** the model probe, every earlier training round (one B200 each), their evaluations, the general check and
+  the formula-only Matbench model: **$31.93** of credits (Modal billing report).
+- **NVIDIA Brev, MassedCompute H100:** the final training run and all of its evaluations: about **$59** of credits
+  (15.7 h at $3.76/h, of which about 12 h idle after a monitoring script stopped).
+- **Nebius Token Factory:** the replay prompts, shared with our main entry.

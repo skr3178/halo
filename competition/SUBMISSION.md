@@ -36,7 +36,8 @@ Same prompt and gpt-oss multiturn template for both, vLLM 0.32 in the Halo image
 ## How to reproduce
 
 ```bash
-# TODO: eval_command (scores a model on eval_data, 3 seeds); tested from a clean checkout before release
+python3 competition/matbench_bandgap/scripts/eval_command.py --model sangramrout/gpt-oss-20b-Halo-BandGap --seed 0
+# same with --model unsloth/gpt-oss-20b-BF16 for the baseline; seeds 0, 1, 2
 ```
 
 Training: `halo launch sft competition/matbench_bandgap/configs/matbench-gptoss-sft-v3.yaml` in the Halo
@@ -46,7 +47,7 @@ then `scripts/assemble_v3.py`; the rebuild reproduces the training file byte for
 ## What it builds on
 
 Matbench v0.1 data (Dunn et al. 2020); Dong & Cole (2022) text-mined band gaps; computed band gaps from Materials
-Project, Alexandria, SNUMAT and JARVIS; GSM8K and IFEval prompts for the general check. <!-- TODO: licence check -->
+Project, Alexandria, SNUMAT and JARVIS; GSM8K and IFEval prompts for the general check. Licences: writeup section 6.
 
 ## Limits
 
