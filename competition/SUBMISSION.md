@@ -5,7 +5,7 @@
 
 - Track: ft-gpt-oss
 - Model: openai/gpt-oss-20b (trained from the BF16 copy unsloth/gpt-oss-20b-BF16)
-- Best-use tracks: none
+- Best-use tracks: modal, nebius
 - Team lead: @skr3178
 - Writeup: https://huggingface.co/spaces/sangramrout/gpt-oss-20b-bandgap-writeup
 - X post: https://x.com/skr3178/status/2131098365740081189
