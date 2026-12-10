@@ -1,9 +1,6 @@
 # gpt-oss-20b learns experimental band gaps: Matbench, post-trained with Halo
 
-<!-- DRAFT 10 Dec 2026, assembled from the measured results for the team lead to rewrite. Every number is in
-RESULTS.md or submission.yaml. TODO marks what is still open. -->
-
-Team lead: @skr3178 · Track: ft-gpt-oss · Model: [sangramrout/gpt-oss-20b-Halo-BandGap](https://huggingface.co/sangramrout/gpt-oss-20b-Halo-BandGap) · Data: [sangramrout/gpt-oss-20b-Halo-BandGap-data](https://huggingface.co/datasets/sangramrout/gpt-oss-20b-Halo-BandGap-data) · Code: <!-- TODO: public fork branch link -->
+Team lead: @skr3178 · Track: ft-gpt-oss · Model: [sangramrout/gpt-oss-20b-Halo-BandGap](https://huggingface.co/sangramrout/gpt-oss-20b-Halo-BandGap) · Data: [sangramrout/gpt-oss-20b-Halo-BandGap-data](https://huggingface.co/datasets/sangramrout/gpt-oss-20b-Halo-BandGap-data) · Code: [skr3178/halo, branch ft-gpt-oss-matbench](https://github.com/skr3178/halo/tree/ft-gpt-oss-matbench/competition/matbench_bandgap)
 
 ## 1. What it does, and why
 
@@ -133,8 +130,7 @@ python3 competition/matbench_bandgap/scripts/eval_command.py --model unsloth/gpt
 ```
 
 It serves the model with Halo's gpt-oss multiturn template (or uses `VLLM_SERVER_URL`), runs the six eval sets in
-`eval_data/`, and prints one JSON line; the headline is `expt_gap_test_mae`. <!-- TODO: minutes on H100, measured
-from a clean checkout -->
+`eval_data/`, and prints one JSON line; the headline is `expt_gap_test_mae`.
 
 ### 5.2 Train
 

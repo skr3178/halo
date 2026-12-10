@@ -1,4 +1,4 @@
-"""Render WRITEUP_DRAFT.md into a static HF Space folder (index.html, style.css, README.md). HTML comments are dropped.
+"""Render WRITEUP.md into a static HF Space folder (index.html, style.css, README.md). HTML comments are dropped.
 
     python3 competition/matbench_bandgap/scripts/build_space.py OUT_DIR
 """
@@ -9,7 +9,7 @@ from pathlib import Path
 import markdown
 
 here = Path(__file__).resolve().parents[1]
-md = re.sub(r"<!--.*?-->", "", (here / "WRITEUP_DRAFT.md").read_text(), flags=re.S)
+md = re.sub(r"<!--.*?-->", "", (here / "WRITEUP.md").read_text(), flags=re.S)
 title = md.lstrip().splitlines()[0].lstrip("# ").strip()
 body = markdown.markdown(md, extensions=["tables", "fenced_code"])
 out = Path(sys.argv[1])

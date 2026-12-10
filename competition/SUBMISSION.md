@@ -1,14 +1,13 @@
 # Submission
 
-<!-- DRAFT 10 Dec 2026, private. Numbers match submission.yaml. Open items are marked TODO. -->
 
 ## Track
 
 - Track: ft-gpt-oss
 - Model: openai/gpt-oss-20b (trained from the BF16 copy unsloth/gpt-oss-20b-BF16)
-- Best-use tracks: none <!-- TODO: modal if the Modal-run phases are disclosed in the writeup -->
+- Best-use tracks: none
 - Team lead: @skr3178
-- Branch of the public fork that holds the final code: <!-- TODO -->
+- Branch of the public fork that holds the final code: `ft-gpt-oss-matbench` (https://github.com/skr3178/halo/tree/ft-gpt-oss-matbench)
 
 ## What changed and why
 

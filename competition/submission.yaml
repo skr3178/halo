@@ -159,14 +159,14 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/sangramrout/gpt-oss-20b-bandgap-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["competition/matbench_bandgap/results", "competition/matbench_bandgap/RESULTS.md"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]  # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "DRAFT 10 Dec. Value = epoch 1 (checkpoint-663, repo main); epoch 2 (checkpoint-1326) is on branch epoch2. The pre-registered rule (lowest validation MAE) picks epoch 2 (0.285 vs 0.308 eV); epoch 1 is shipped because epoch 2 loses 9.0 points of IFEval (95% CI -12.9..-5.1) while epoch 1 shows no significant drop. TODO: confirm epoch, eval_command, dataset, writeup."  # free form: anything else the judges should know
+notes: "Value = epoch 1 (checkpoint-663, repo main); epoch 2 (checkpoint-1326) is on branch epoch2. The pre-registered rule (lowest validation MAE) picks epoch 2 (0.285 vs 0.308 eV); epoch 1 is shipped because epoch 2 loses 9.0 points of IFEval (95% CI -12.9..-5.1) while epoch 1 shows no significant drop."  # free form: anything else the judges should know
 limitations: "Steels (63 test steels) shows no significant change. The fresh set guided the data choice (v2b), so the blind set is the clean held-out number. Prompts use computed DFT band gaps and literature values, so this is not comparable with Matbench formula-only leaderboard entries. Only split 0 was trained for this entry."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
