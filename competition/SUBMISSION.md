@@ -44,6 +44,11 @@ python3 competition/name_that_llm/scripts/eval_command.py --model mistralai/Mini
 - **Training:** `bash competition/name_that_llm/hfjobs/launch_final.sh` (Hugging Face Jobs, 1× RTX PRO 6000, about
   2.5 h). It needs the public data `sangramrout/name-that-llm-halo-train` (folder `final/`).
 
+Model: https://huggingface.co/sangramrout/ministral3-8b-name-that-llm. Training data:
+https://huggingface.co/datasets/sangramrout/name-that-llm-halo-train. Writeup:
+https://huggingface.co/spaces/sangramrout/ministral3-name-that-llm-writeup. X post:
+https://x.com/skr3178/status/2131098028174106883.
+
 ## What it builds on
 
 - **Official texts:** Kaggle "Name That LLM" competition data (CC BY-SA 4.0).
