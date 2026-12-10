@@ -3,7 +3,7 @@
 <!-- DRAFT 10 Dec 2026, assembled from the measured results for the team lead to rewrite. Every number is in
 RESULTS.md or submission.yaml. TODO marks what is still open. -->
 
-Team lead: @skr3178 · Track: ft-gpt-oss · Model: [sangramrout/gpt-oss-20b-Halo-BandGap](https://huggingface.co/sangramrout/gpt-oss-20b-Halo-BandGap)
+Team lead: @skr3178 · Track: ft-gpt-oss · Model: [sangramrout/gpt-oss-20b-Halo-BandGap](https://huggingface.co/sangramrout/gpt-oss-20b-Halo-BandGap) · Data: [sangramrout/gpt-oss-20b-Halo-BandGap-data](https://huggingface.co/datasets/sangramrout/gpt-oss-20b-Halo-BandGap-data) · Code: <!-- TODO: public fork branch link -->
 
 ## 1. What it does, and why
 
@@ -118,6 +118,8 @@ leaderboard) is submitted to Matbench separately:
   formula-only leaderboard.
 - Only Matbench split 0 was trained for this model.
 - The Fresh set guided our choice of training data, so Blind is the clean held-out number.
+- One glass test compound (LaAl4) is also a band-gap / metal training row (a different property). No other test,
+  Fresh or Blind composition is in the training rows.
 
 ## 5. Reproduce
 
@@ -149,11 +151,11 @@ training file byte for byte.
 |---|---|---|
 | openai/gpt-oss-20b (BF16 copy unsloth/gpt-oss-20b-BF16) | base model | Apache 2.0 |
 | Matbench v0.1 (Dunn et al. 2020), from Zhuo et al. 2018 | training rows, test sets | MIT (Matbench) |
-| Dong & Cole (2022), text-mined band gaps, figshare 14079863 | training rows, Fresh and Blind sets | paper CC BY 4.0; <!-- TODO: figshare data licence (page blocks automated reads) --> |
+| Dong & Cole (2022), text-mined band gaps, figshare 14079863 | training rows, Fresh and Blind sets | data MIT (figshare page); paper CC BY 4.0 |
 | Materials Project | computed-gap hints | CC BY 4.0 |
 | Alexandria (Schmidt et al.) | computed-gap hints (SCAN) | CC BY 4.0 |
-| SNUMAT (Kim et al. 2020) | computed-gap hints (HSE06) | <!-- TODO: confirm on figshare 35001967 --> |
-| JARVIS-DFT (NIST) | computed-gap hints (TBmBJ) | NIST <!-- TODO: confirm data terms --> |
+| SNUMAT (Kim et al. 2020) | computed-gap hints (HSE06) | CC BY 4.0 (figshare 35001967) |
+| JARVIS-DFT (NIST) | computed-gap hints (TBmBJ) | CC BY 4.0 (figshare 6815699) |
 | Replay prompts from our main Halo entry: openai/gpt-oss-120b via Nebius Token Factory, HuggingFaceH4/ultrachat_200k | general replay | Apache 2.0; MIT |
 | GSM8K, IFEval | general check only | MIT; Apache 2.0 |
 

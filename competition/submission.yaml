@@ -34,12 +34,12 @@ partner_tracks: []
 title: "gpt-oss-20b learns experimental band gaps: 67% lower error on Matbench, 3x lower on unseen literature compounds"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "LoRA SFT of gpt-oss-20b with Halo on Matbench's four formula-only tasks (band gap, metal, glass, steels). Each prompt gives the composition, computed band gaps from four open DFT databases, and the measured values of the 10 most similar training compounds; 9,113 text-mined literature band gaps (Dong & Cole 2022) add training rows, and 2,268 of the base model's own answers to general prompts are replayed to protect general skills. On Matbench expt_gap (split 0 test) the error falls from 0.784 to 0.262 eV, and on 451 held-out literature compounds from 1.89 to 0.61 eV."
+description: "LoRA SFT of gpt-oss-20b with Halo on Matbench's four formula-only tasks (band gap, metal, glass, steels). Each prompt gives the composition, computed band gaps from four open DFT databases, and the measured values of the 10 most similar training compounds; 8,662 text-mined literature band gaps (Dong & Cole 2022) add training rows, and 2,268 of the base model's own answers to general prompts are replayed to protect general skills. On Matbench expt_gap (split 0 test) the error falls from 0.784 to 0.262 eV, and on 451 held-out literature compounds from 1.89 to 0.61 eV."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "4a6c0a60420262c1da8de11b32277a0d1bc1581b"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -115,9 +115,9 @@ finetune:
                         # make it public for your final submission.
   recipe: "competition/matbench_bandgap/configs/matbench-gptoss-sft-v3.yaml"            # path of the Halo config you trained with
   command: "halo launch sft competition/matbench_bandgap/configs/matbench-gptoss-sft-v3.yaml"  # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "sangramrout/gpt-oss-20b-Halo-BandGap-data"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/matbench_bandgap/scripts/build_v2.py"      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
+  generated_with: ["Nebius Token Factory: openai/gpt-oss-120b", "vLLM on Brev H100: unsloth/gpt-oss-20b-BF16"]    # models that generated the data, each as "<service>: <model>"
   eval_command: "python3 competition/matbench_bandgap/scripts/eval_command.py --model sangramrout/gpt-oss-20b-Halo-BandGap --seed 0"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "competition/matbench_bandgap/eval_data"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
@@ -164,7 +164,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/matbench_bandgap/results", "competition/matbench_bandgap/RESULTS.md"]       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}]  # coding agents used: - {name: "Claude Code", model: "..."}
 notes: "DRAFT 10 Dec. Value = epoch 1 (checkpoint-663, repo main); epoch 2 (checkpoint-1326) is on branch epoch2. The pre-registered rule (lowest validation MAE) picks epoch 2 (0.285 vs 0.308 eV); epoch 1 is shipped because epoch 2 loses 9.0 points of IFEval (95% CI -12.9..-5.1) while epoch 1 shows no significant drop. TODO: confirm epoch, eval_command, dataset, writeup."  # free form: anything else the judges should know
 limitations: "Steels (63 test steels) shows no significant change. The fresh set guided the data choice (v2b), so the blind set is the clean held-out number. Prompts use computed DFT band gaps and literature values, so this is not comparable with Matbench formula-only leaderboard entries. Only split 0 was trained for this entry."  # free form: where it does not help, what it costs, what you did not test

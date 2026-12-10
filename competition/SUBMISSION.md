@@ -16,7 +16,7 @@ gpt-oss-20b is post-trained with Halo (LoRA SFT, r 16, attention + expert projec
 properties of inorganic materials from the chemical formula: Matbench's four formula-only tasks (band gap, metal or
 not, metallic-glass formation, steel yield strength). Each prompt gives the composition, the computed band gaps that
 four open DFT databases report for it (Materials Project, Alexandria, SNUMAT, JARVIS), and the measured values of the
-10 most similar training compounds. 9,113 text-mined literature band gaps (Dong & Cole 2022) add training rows, and
+10 most similar training compounds. 8,662 text-mined literature band gaps (Dong & Cole 2022) add training rows, and
 2,268 of the base model's own answers to general prompts are mixed in to protect general skills. The untrained model
 answers with large errors; the tuned model answers in 2-4 tokens.
 
@@ -58,4 +58,4 @@ IFEval.
 
 ## Acknowledgment
 
-- Rules read and accepted by: <!-- TODO: @skr3178, date -->
+- Rules read and accepted by: @skr3178, 2026-12-07

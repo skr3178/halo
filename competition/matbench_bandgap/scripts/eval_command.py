@@ -1,6 +1,6 @@
 """Score one model on the Matbench band-gap entry's eval data (the judges' eval_command).
 
-    python3 competition/matbench_bandgap/scripts/eval_command.py --model MODEL --seed S [--out DIR]
+    python3 competition/matbench_bandgap/scripts/eval_command.py --model MODEL --seed S [--out DIR, default /tmp/matbench_eval_out]
 
 MODEL: Hub ID or folder (base: unsloth/gpt-oss-20b-BF16; ours: sangramrout/gpt-oss-20b-Halo-BandGap). With
 VLLM_SERVER_URL set (an OpenAI-compatible vLLM server already serving MODEL with Halo's gpt-oss multiturn template)
@@ -121,7 +121,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--out", default="matbench_eval_out")
+    ap.add_argument("--out", default="/tmp/matbench_eval_out")  # outside the repository tree
     a = ap.parse_args()
     url = os.environ.get("VLLM_SERVER_URL", "").rstrip("/")
     proc = None
