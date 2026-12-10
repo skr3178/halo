@@ -27,6 +27,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parent / "eval_data"
 REPO = HERE.parents[2]
+IMAGE = "public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0"
 TEMPLATE = REPO / "jinja-templates/gpt-oss/gpt-oss-multiturn.jinja"
 NUM = re.compile(r"-?\d+(?:\.\d+)?")
 SETS = {  # file -> kind
@@ -51,7 +52,10 @@ def post(url, body, timeout=600):
 def start_server(model, log):
     cmd = ["vllm", "serve", model, "--served-model-name", "m", "--port", "8000", "--max-num-seqs", "64",
            "--gpu-memory-utilization", "0.88", "--max-model-len", "4096", "--chat-template", str(TEMPLATE)]
-    p = subprocess.Popen(cmd, stdout=open(log, "w"), stderr=subprocess.STDOUT)
+    try:
+        p = subprocess.Popen(cmd, stdout=open(log, "w"), stderr=subprocess.STDOUT)
+    except FileNotFoundError:
+        sys.exit("vllm not found: run this in Halo's vLLM image " + IMAGE + ", or set VLLM_SERVER_URL")
     t0 = time.time()
     while True:
         if p.poll() is not None:

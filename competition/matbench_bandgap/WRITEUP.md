@@ -122,7 +122,8 @@ leaderboard) is submitted to Matbench separately:
 
 ### 5.1 Evaluate
 
-In the Halo vLLM image, one GPU, for each model and seed:
+In Halo's vLLM image (`public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0`, the image with vLLM), one GPU, for each model
+and seed:
 
 ```bash
 python3 competition/matbench_bandgap/scripts/eval_command.py --model sangramrout/gpt-oss-20b-Halo-BandGap --seed 0
@@ -139,7 +140,21 @@ halo launch sft competition/matbench_bandgap/configs/matbench-gptoss-sft-v3.yaml
 ```
 
 Data: `scripts/build_v2.py --hints all --dc --holdout`, then `scripts/assemble_v3.py`. Rebuilding reproduces the
-training file byte for byte.
+training file byte for byte; the file itself is in the dataset repo below.
+
+### 5.3 Checkpoints
+
+All on [sangramrout/gpt-oss-20b-Halo-BandGap](https://huggingface.co/sangramrout/gpt-oss-20b-Halo-BandGap), public:
+
+| Where | What |
+|---|---|
+| `main` | epoch 1 (checkpoint-663), LoRA merged into BF16 weights (9 safetensors shards, 41.8 GB): **the submitted model** |
+| branch `epoch2` | epoch 2 (checkpoint-1326), merged the same way |
+| `epoch1/`, `epoch2/` | the LoRA adapters as Halo saved them (expert-LoRA, r 16, alpha 32) and the trainer state |
+| `chat_template.jinja` | Halo's gpt-oss multiturn template, used in training and evaluation |
+
+Base weights: `unsloth/gpt-oss-20b-BF16` (a BF16 copy of `openai/gpt-oss-20b`). Training data:
+[sangramrout/gpt-oss-20b-Halo-BandGap-data](https://huggingface.co/datasets/sangramrout/gpt-oss-20b-Halo-BandGap-data).
 
 ## 6. Third-party models and data
 

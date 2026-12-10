@@ -39,6 +39,11 @@ python3 competition/matbench_bandgap/scripts/eval_command.py --model sangramrout
 # same with --model unsloth/gpt-oss-20b-BF16 for the baseline; seeds 0, 1, 2
 ```
 
+Run it in Halo's vLLM image `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0` on one GPU; it starts vLLM itself (or uses `VLLM_SERVER_URL`).
+
+Checkpoints: https://huggingface.co/sangramrout/gpt-oss-20b-Halo-BandGap (`main` = epoch 1, submitted; branch `epoch2`;
+LoRA adapters in `epoch1/`, `epoch2/`). Data: https://huggingface.co/datasets/sangramrout/gpt-oss-20b-Halo-BandGap-data
+
 Training: `halo launch sft competition/matbench_bandgap/configs/matbench-gptoss-sft-v3.yaml` in the Halo
 hopper-1.3.0 image, 1 x H100, 45 min (2 epochs, 1,326 steps). Data: `scripts/build_v2.py --hints all --dc --holdout`
 then `scripts/assemble_v3.py`; the rebuild reproduces the training file byte for byte.
