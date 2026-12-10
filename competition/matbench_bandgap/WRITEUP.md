@@ -131,7 +131,8 @@ python3 competition/matbench_bandgap/scripts/eval_command.py --model unsloth/gpt
 ```
 
 It serves the model with Halo's gpt-oss multiturn template (or uses `VLLM_SERVER_URL`), runs the six eval sets in
-`eval_data/`, and prints one JSON line; the headline is `expt_gap_test_mae`.
+`eval_data/`, and prints one JSON line; the headline is `expt_gap_test_mae`. On one H100 vLLM is ready after about
+2 minutes and the six sets take about 25 s per seed, plus the 41.8 GB model download.
 
 ### 5.2 Train
 
