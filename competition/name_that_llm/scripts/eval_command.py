@@ -14,7 +14,7 @@ Two kinds of model, chosen from the model's config.json:
     vision-language model; its language-model weights are copied out first (text-only, as in training).
 
 Scoring is argmax over fixed scores, no sampling: the seed is set and recorded but should not change the result.
-Prints one line `ACCURACY <x>` and writes a JSON report (--out, default eval_<model>_seed<seed>.json).
+Prints one line `ACCURACY <x>` and writes a JSON report (--out, default <temp dir>/eval_<model>_seed<seed>.json, outside the repo).
 """
 import argparse
 import hashlib
@@ -194,11 +194,13 @@ def main():
            "test_lock_sha256": lock["lock_sha256"], "architecture": arch, **info,
            "gpu": torch.cuda.get_device_name(0), "minutes": round((time.time() - t0) / 60, 1),
            "predictions": [{"id": r["id"], "label": r["label"], "pred": p} for r, p in zip(clf, pred)]}
-    out = a.out or f"eval_{a.model.strip('/').replace('/', '__')}_seed{a.seed}.json"
+    # default report path is outside the repo checkout (the system temp folder)
+    out = a.out or str(Path(tempfile.gettempdir()) / f"eval_{a.model.strip('/').replace('/', '__')}_seed{a.seed}.json")
     Path(out).write_text(json.dumps(rep, indent=1))
     if tmp:
         shutil.rmtree(tmp, ignore_errors=True)
     print(json.dumps({k: v for k, v in rep.items() if k != "predictions"}))
+    print(f"report: {out}")
     print(f"ACCURACY {acc:.4f}")
 
 
