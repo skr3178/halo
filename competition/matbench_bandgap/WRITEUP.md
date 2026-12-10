@@ -1,6 +1,6 @@
 # gpt-oss-20b learns experimental band gaps: Matbench, post-trained with Halo
 
-Team lead: @skr3178 · Track: ft-gpt-oss · Model: [sangramrout/gpt-oss-20b-Halo-BandGap](https://huggingface.co/sangramrout/gpt-oss-20b-Halo-BandGap) · Data: [sangramrout/gpt-oss-20b-Halo-BandGap-data](https://huggingface.co/datasets/sangramrout/gpt-oss-20b-Halo-BandGap-data) · Code: [skr3178/halo, branch ft-gpt-oss-matbench](https://github.com/skr3178/halo/tree/ft-gpt-oss-matbench/competition/matbench_bandgap)
+Team lead: @skr3178 · Track: ft-gpt-oss · Model: [sangramrout/gpt-oss-20b-Halo-BandGap](https://huggingface.co/sangramrout/gpt-oss-20b-Halo-BandGap) · Data: [sangramrout/gpt-oss-20b-Halo-BandGap-data](https://huggingface.co/datasets/sangramrout/gpt-oss-20b-Halo-BandGap-data) · Code: [skr3178/halo, branch ft-gpt-oss-matbench](https://github.com/skr3178/halo/tree/ft-gpt-oss-matbench/competition/matbench_bandgap) · Post: [X](https://x.com/skr3178/status/2131098365740081189)
 
 ## 1. What it does, and why
 
