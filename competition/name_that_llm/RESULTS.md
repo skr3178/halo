@@ -125,3 +125,33 @@ max logit diff 0.09); (b) `configs/ntl-clf-stage2.yaml`: fresh LoRA r16 + the sc
   pad id 11, eos id 2; none truncated at 512 (max 365 tokens).
 - Only the planned 2-epoch checkpoint was scored (the 1-epoch checkpoint-135 was not, to avoid picking on dev).
 - Cost ~$1 (merge 77 s H100, training 3.8 min B200, eval 49 s H100, plus container start-up).
+
+## FINAL: locked test (10 Dec, HF Jobs, 1x RTX PRO 6000)
+Frozen recipe retrained on the 120 non-test prompts and scored once on the locked test (30 prompts, 540 texts, seed
+20261210, lock sha256 4262e186...). Job ntl-final2 6b1a69dc27757469b9724dca, 153.2 min, $7.02 (the first attempt,
+6b199eec..., lost its stage 1 adapter to a README upload error after 147.2 min, $6.75; the test was not scored).
+Files: sangramrout/ministral3-8b-name-that-llm `final/` (adapters, results.json, test_predictions.json, logs).
+
+| Model | Test accuracy | 95% range (prompt resamples) |
+|---|---|---|
+| Untrained Ministral 3 8B (log-prob of the 18 names) | 0.056 (30/540) | 0.048-0.063 |
+| TF-IDF + logistic regression | 0.331 (179/540) | 0.291-0.374 |
+| Stage 1: classifier + Open Pool, 1 epoch (stage 1 train loss 1.391) | 0.606 (327/540) | 0.556-0.652 |
+| **Stage 2: + 2 epochs official only (final)** | **0.613 (331/540)** | **0.567-0.656** |
+
+- Dev predicted 0.619; test 0.613, well inside the range. Right maker for 82.8% of texts (stage 1: 83.5%).
+- Stage 2 vs stage 1, paired: +0.7 pts, 95% CI -2.8 to +4.1 (10k prompt resamples); 99 of 540 predictions changed.
+  Same pattern as dev: glm-5.3-flash +17, glm-5.3 +13, gpt-5.6-luna +13 pts; claude-fable-5 -13, gpt-5.6-terra -17.
+- Easiest: claude-opus-5 0.90, gemini-3.1-pro-preview 0.87, qwen3.8-max 0.83. Hardest: claude-fable-5 0.30,
+  glm-5.3-flash 0.30, glm-5.3 0.37. Top confusions: gemini-3.7-flash <-> gemini-3.8-flash 20, glm-5.3 <-> claude-fable-5
+  15, glm-5.3-flash -> glm-5.3 8.
+- Untrained model answers claude-opus-4-8 for 513 of 540 texts. Longest test text 349 tokens; none truncated.
+
+### Recreation check (10 Dec, job ntl-publish 6b1a90e127757469b972db81, 320 s, ~$0.24)
+- Merged stage 2 into bf16 (pad 11) and ran eval_command.py as the judges will.
+- Merged model: **0.611 (330/540)**, 95% range 0.565-0.654. vs the run's adapter 0.613: 3 predictions flip (bf16
+  merge rounding; 2 were wrong both ways, 1 correct -> wrong, gpt-5.6-terra 0.533 -> 0.500). Headline = 0.611.
+- Merged vs stage 1, paired: +0.56 pts, 95% CI -3.1 to +3.9. 210 errors; lab-level accuracy 82.8%.
+- Base model, no token: 0.056 (30/540), same as the run; 3.5 min including download.
+- Upload of the merged model FAILED: HF private storage limit on the account; the Hub eval was not run.
+  Reports: model repo final/eval_check/.

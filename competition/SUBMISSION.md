@@ -1,45 +1,65 @@
 # Submission
 
-<!-- One page at most. This file says in words what submission.yaml says in fields, so keep the two in step:
-update this file in the same commit as the manifest, and state no number here that the manifest does not hold. -->
-
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
-- Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Track: ft-mistral
+- Model: mistralai/Ministral-3-8B-Instruct-2512-BF16
+- Best-use tracks: modal
+- Team lead: @skr3178
+- Branch of the public fork that holds the final code: ft-mistral-name-that-llm
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+We post-trained Ministral 3 8B to name which of 18 AI models wrote a given text, using data from the Kaggle
+competition "Name That LLM". We used Halo's classification trainer (`halo launch classification`) on the language
+model only, with an 18-way score head on the last token and LoRA r16 on every attention and MLP projection.
+- **Stage 1:** one epoch on 118,577 open-licence texts by the same 18 models (the Open Pool) plus the official texts.
+- **Stage 2:** the stage-1 model merged, then two more epochs on the official texts only, at half the learning rate.
+
+More and more varied texts gave the gain. Generative SFT, a 14B model and longer training all scored lower in our
+development runs. Code: `competition/name_that_llm/`.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+Accuracy naming the author of each text in a test set we locked before scoring any trained model on it. The set has
+540 texts: 30 prompts × 18 authors, and none of the prompts or texts appears in training.
+
+- Base model: 5.6% (it reads the text and replies with an author; each name is scored by its log-probability).
+- Ours: 61.1% (330 of 540; 95% range 56.5–65.4% from resampling the 30 prompts). After stage 1 alone: 60.6%.
+  (Inside the training run the unmerged adapter scored 61.3%; merging into bf16 weights changes 3 of 540 predictions.)
+- Chance is 5.6%. A TF-IDF + logistic-regression baseline on the same training texts scores 33.1%.
+
+Measured with argmax scoring (no sampling) in bf16, max 512 tokens per text, on 1× RTX 6000 PRO in Halo's image
+blackwell-1.3.0. Each model was run with 3 seeds; the score has no randomness, so the seeds give the same number.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python3 competition/name_that_llm/scripts/eval_command.py --model sangramrout/ministral3-8b-name-that-llm --seed 0
+# base model:
+python3 competition/name_that_llm/scripts/eval_command.py --model mistralai/Ministral-3-8B-Instruct-2512-BF16 --seed 0
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+- **Eval:** 1 GPU (RTX 6000 PRO), about 4 minutes per model including download. No token needed.
+- **Training:** `bash competition/name_that_llm/hfjobs/launch_final.sh` (Hugging Face Jobs, 1× RTX PRO 6000, about
+  2.5 h). It needs the public data `sangramrout/name-that-llm-halo-train` (folder `final/`).
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+- **Official texts:** Kaggle "Name That LLM" competition data (CC BY-SA 4.0).
+- **Extra texts:** the Open Pool, `crtproduction/name-that-llm-open-pool` v20 on Kaggle (CC BY-SA 4.0). Its sources
+  are listed in `competition/name_that_llm/data/clf_pool_manifest.json`.
+- **Two-stage idea:** pool first, then the official texts at LR 5e-5. It comes from the public Kaggle notebook
+  `nishantdahal/two-stage-lora-on-the-public-pool`.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+- It only knows its 18 authors; a text by any other model still gets one of the 18 names.
+- Texts are cut at 512 tokens.
+- One locked split of 30 prompts (about ±4 points); no cross-validation.
+- Weakest on the GLM pair and the gpt-5.6 family, which write alike.
+- It outputs a label only, so safety and general ability were not measured.
 
 ## Acknowledgment
 
-<!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
-
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @skr3178, 2026-12-07

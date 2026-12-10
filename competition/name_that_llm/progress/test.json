@@ -1,0 +1,8 @@
+{
+ "acc": 0.6111111111111112,
+ "lo": 0.565,
+ "hi": 0.654,
+ "n": 540,
+ "label": "final model",
+ "source": "eval_command.py on the merged final model (job ntl-publish, final/eval_check/final_local_seed0.json); range = prompt resamples"
+}

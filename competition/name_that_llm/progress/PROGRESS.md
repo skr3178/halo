@@ -15,7 +15,9 @@ Accuracy on 540 dev texts (30 unseen prompts); 95% range from resampling prompts
 | 2026-12-09 16:40 | Classifier + 118k pool texts | kept | 59.4% | 55.4%–63.3% | +17.8 pts | $24.58 | B200 | 1 epoch on 118577 Open Pool texts + official x2; 49.2 min |
 | 2026-12-09 19:13 | + stage 2 on official texts | kept | 61.9% | 57.6%–65.9% | +2.4 pts | $25.34 | B200 | Kaggle two-stage recipe: merge then 2 ep official only at LR 5e-5; 3.8 min |
 
-Total spent: $25.34 (Modal $16.14 billed, Brev $9.20).
+Locked test (final model, 540 texts): 61.1%, 95% range 56.5%–65.4%.
+
+Total spent: $39.50 (Modal $16.14, Brev $9.20, HF Jobs $14.16).
 
 | Spend time (IST) | Platform | USD | Source | What |
 |---|---|---|---|---|
@@ -27,3 +29,7 @@ Total spent: $25.34 (Modal $16.14 billed, Brev $9.20).
 | 2026-12-09 15:47 | Modal | 1.90 | estimate inside billed hour 10 UTC | pool run 1 (stopped at step 1100) + eval |
 | 2026-12-09 16:40 | Modal | 6.33 | billing hours 10-11 UTC minus the two estimates above | pool run 2 (49 min B200) + eval |
 | 2026-12-09 19:13 | Modal | 0.76 | billing (hour 13 UTC) | merge + stage 2 + eval |
+| 2026-12-09 23:52 | HF Jobs | 0.15 | run time (195 s x $2.75/h) | HF Jobs small test: rebuild + rescore stage 2 (0.613) + 30 training steps on RTX PRO 6000 |
+| 2026-12-10 12:55 | HF Jobs | 6.75 | run time (147.2 min x $2.75/h) | FINAL run: baselines + full stage 1 trained; adapter upload failed (README base_model path) |
+| 2026-12-10 17:02 | HF Jobs | 7.02 | run time (153.2 min x $2.75/h) | FINAL rerun: stage 1 + stage 2; locked test 0.613 |
+| 2026-12-10 17:20 | HF Jobs | 0.24 | run time (320 s x $2.75/h) | recreation check: merge + eval_command on merged (0.611) and base without token (0.056); upload failed (storage limit) |

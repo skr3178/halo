@@ -8,6 +8,8 @@ Inputs
                         status (start | kept | dropped), gpu, note
   progress/spend.csv    spend events: time (IST), platform, usd, source, what. Cumulative spend at a result =
                         all events up to and including its time.
+  progress/test.json    optional: the locked-test score of the final model (acc, lo, hi, n, label); drawn as a
+                        separate marker on the spend panel, never mixed into the dev series
 Outputs
   progress/progress.png  two panels sharing one accuracy axis: over time (overnight gap cut out), against spend
   progress/PROGRESS.md   the same numbers as a table (the chart's table view)
@@ -82,6 +84,7 @@ for r in runs:
         best_prev = r["acc"]
 total = sum(e["usd"] for e in spend)
 last = best[-1]
+TEST = json.load(open(P / "test.json")) if (P / "test.json").exists() else None
 
 # ---- figure: [night] [day] | [spend], one y axis -------------------------------------------------------------
 fig = plt.figure(figsize=(13.5, 6.2), dpi=150)
@@ -145,7 +148,12 @@ a_d.set_xlabel("9 Dec, IST", labelpad=14)
 draw(a_s, "spent")
 a_s.set_xlim(0, total + 1.5)
 a_s.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"${v:.0f}"))
-a_s.set_xlabel(f"Money spent on this entry, cumulative (Modal billed + Brev; ${total:.2f} so far)", labelpad=8)
+a_s.set_xlabel(f"Money spent on this entry, cumulative (Modal + Brev + HF Jobs: ${total:.2f})", labelpad=8)
+if TEST:
+    a_s.plot([total, total], [TEST["lo"], TEST["hi"]], color=INK, linewidth=1.2, alpha=0.55, zorder=5)
+    a_s.plot(total, TEST["acc"], "D", markersize=8, color=INK, markeredgecolor="white", markeredgewidth=1.5, zorder=6)
+    a_s.annotate(f"{TEST['label']}:\n{TEST['acc']:.1%} on the\nlocked test", (total, TEST["acc"]), xytext=(-12, -62),
+                 textcoords="offset points", ha="right", va="center", fontsize=9, color=INK, fontweight="bold")
 
 # ---- direct labels: the start and the kept steps only ------------------------------------------------------
 def lab(ax, r, text, dx, dy, ha="left"):
@@ -186,15 +194,18 @@ handles = [Line2D([], [], color=BLUE, linewidth=2, marker="o", markersize=7, mar
                   label="best so far (kept)"),
            Line2D([], [], color=GRAY, linewidth=0, marker="o", markersize=7, markeredgecolor="white",
                   label="tried and dropped"),
+           *([Line2D([], [], color=INK, linewidth=0, marker="D", markersize=7, markeredgecolor="white",
+                     label="locked test, final model")] if TEST else []),
            Line2D([], [], color=INK2, linewidth=1.2, alpha=0.6, label="95% range (resampling prompts)"),
            Line2D([], [], color=INK2, linewidth=0.9, linestyle=(0, (4, 3)), label="reference levels")]
 a_s.legend(handles=handles, loc="lower right", frameon=False, fontsize=9)
-fig.text(0.06, 0.945, f"Name that LLM on Ministral 3 8B (Halo entry 3): {last['acc']:.1%} dev accuracy after "
-         f"${total:.0f} of compute", fontsize=15, fontweight="bold", color=INK)
+fig.text(0.06, 0.945, f"Name that LLM on Ministral 3 8B: {last['acc']:.1%} dev accuracy"
+         + (f", {TEST['acc']:.1%} on the locked test," if TEST else "") + f" for ${total:.0f} of compute",
+         fontsize=15, fontweight="bold", color=INK)
 fig.text(0.06, 0.895, f"+{100 * (last['acc'] - best[0]['acc']):.1f} points over the untrained model. Most of the "
          "gain came from data; later steps cost more per point.", fontsize=10.5, color=INK2)
-fig.text(0.06, 0.03, "Spend: Modal from `modal billing report` (hourly; runs sharing an hour split by run time), "
-         "Brev from run time. Accuracy and ranges computed from the per-text predictions in runs/rank/. "
+fig.text(0.06, 0.03, "Spend: Modal from `modal billing report` (hourly, split by run time), "
+         "Brev and HF Jobs from run time. Accuracy and ranges computed from the per-text predictions in runs/rank/. "
          f"Updated {datetime.now(ZoneInfo('Asia/Kolkata')):%d %b %H:%M} IST.", fontsize=8, color=INK2)
 fig.savefig(P / "progress.png")
 
@@ -208,8 +219,12 @@ for r in runs:
     g = "" if r["gain"] is None else f"{100 * r['gain']:+.1f} pts"
     lines.append(f"| {r['time_ist']} | {r['label']} | {r['status']} | {r['acc']:.1%} | {r['lo']:.1%}–{r['hi']:.1%} "
                  f"| {g} | ${r['spent']:.2f} | {r['gpu']} | {r['note']} |")
-lines += ["", f"Total spent: ${total:.2f} (Modal ${sum(e['usd'] for e in spend if e['platform'] == 'Modal'):.2f} "
-          f"billed, Brev ${sum(e['usd'] for e in spend if e['platform'] == 'Brev'):.2f}).", "",
+if TEST:
+    lines += ["", f"Locked test (final model, {TEST['n']} texts): {TEST['acc']:.1%}, 95% range {TEST['lo']:.1%}–{TEST['hi']:.1%}."]
+by_platform = {}
+for e in spend:
+    by_platform[e['platform']] = by_platform.get(e['platform'], 0) + e['usd']
+lines += ["", f"Total spent: ${total:.2f} (" + ", ".join(f"{k} ${v:.2f}" for k, v in by_platform.items()) + ").", "",
           "| Spend time (IST) | Platform | USD | Source | What |", "|---|---|---|---|---|"]
 lines += [f"| {e['time_ist']} | {e['platform']} | {e['usd']:.2f} | {e['source']} | {e['what']} |" for e in spend]
 (P / "PROGRESS.md").write_text("\n".join(lines) + "\n")
