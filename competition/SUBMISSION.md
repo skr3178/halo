@@ -53,7 +53,7 @@ then `scripts/assemble_v3.py`; the rebuild reproduces the training file byte for
 ## What it builds on
 
 Matbench v0.1 data (Dunn et al. 2020); Dong & Cole (2022) text-mined band gaps; computed band gaps from Materials
-Project, Alexandria, SNUMAT and JARVIS; GSM8K and IFEval prompts for the general check. Licences: writeup section 6.
+Project, Alexandria, SNUMAT and JARVIS; GSM8K and IFEval prompts for the general check. Licences: writeup, "Third-party models and data".
 
 ## Limits
 
