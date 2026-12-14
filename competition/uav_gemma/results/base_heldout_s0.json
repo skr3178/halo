@@ -1,0 +1,61 @@
+{
+ "model": "google/gemma-4-E4B-it",
+ "base": "google/gemma-4-E4B-it",
+ "adapter": null,
+ "split": "heldout",
+ "seed": 0,
+ "tasks": 108,
+ "passed": 19,
+ "pass_rate": 0.1759,
+ "check_rate": 0.355,
+ "timeouts": 0,
+ "harness_errors": 0,
+ "median_calls": 9,
+ "by_group": {
+  "easy": {
+   "passed": 16,
+   "tasks": 28
+  },
+  "hard": {
+   "passed": 1,
+   "tasks": 40
+  },
+  "medium": {
+   "passed": 2,
+   "tasks": 40
+  },
+  "tier:Easy": {
+   "passed": 8,
+   "tasks": 22
+  },
+  "tier:Extreme": {
+   "passed": 2,
+   "tasks": 21
+  },
+  "tier:Hard": {
+   "passed": 2,
+   "tasks": 23
+  },
+  "tier:Intermediate": {
+   "passed": 3,
+   "tasks": 19
+  },
+  "tier:Moderate": {
+   "passed": 4,
+   "tasks": 23
+  }
+ },
+ "general": {
+  "base/nothink": {
+   "gsm8k_acc": 0.9067,
+   "gsm8k_n": 300,
+   "ifeval_prompt_acc": 0.8647,
+   "ifeval_n": 510,
+   "ifeval_instruction_acc": 0.9068,
+   "cut_at_max_tokens": 1,
+   "errors": 0,
+   "seconds": 208
+  }
+ },
+ "minutes": 20.0
+}

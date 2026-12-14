@@ -1,0 +1,226 @@
+[
+ {
+  "stack": "s0",
+  "model": "uav",
+  "tasks": 3,
+  "passed": 1,
+  "by_difficulty": {
+   "easy": [
+    1,
+    1
+   ],
+   "medium": [
+    0,
+    1
+   ],
+   "hard": [
+    0,
+    1
+   ]
+  },
+  "timeouts": 1,
+  "harness_errors": 0,
+  "calls": 153,
+  "call_errors": 0,
+  "prompt_tokens": 5224817,
+  "cached_tokens": 0,
+  "completion_tokens": 14092,
+  "agent_seconds": 846
+ },
+ {
+  "stack": "s1",
+  "model": "uav",
+  "tasks": 3,
+  "passed": 1,
+  "by_difficulty": {
+   "easy": [
+    1,
+    1
+   ],
+   "medium": [
+    0,
+    1
+   ],
+   "hard": [
+    0,
+    1
+   ]
+  },
+  "timeouts": 1,
+  "harness_errors": 0,
+  "calls": 161,
+  "call_errors": 0,
+  "prompt_tokens": 4237651,
+  "cached_tokens": 0,
+  "completion_tokens": 17589,
+  "agent_seconds": 542
+ },
+ {
+  "stack": "s2",
+  "model": "uav",
+  "tasks": 3,
+  "passed": 2,
+  "by_difficulty": {
+   "easy": [
+    1,
+    1
+   ],
+   "medium": [
+    0,
+    1
+   ],
+   "hard": [
+    1,
+    1
+   ]
+  },
+  "timeouts": 2,
+  "harness_errors": 0,
+  "calls": 245,
+  "call_errors": 0,
+  "prompt_tokens": 8162259,
+  "cached_tokens": 0,
+  "completion_tokens": 31993,
+  "agent_seconds": 881
+ },
+ {
+  "stack": "s3",
+  "model": "uav",
+  "tasks": 3,
+  "passed": 0,
+  "by_difficulty": {
+   "easy": [
+    0,
+    1
+   ],
+   "medium": [
+    0,
+    1
+   ],
+   "hard": [
+    0,
+    1
+   ]
+  },
+  "timeouts": 1,
+  "harness_errors": 0,
+  "calls": 271,
+  "call_errors": 0,
+  "prompt_tokens": 7913827,
+  "cached_tokens": 0,
+  "completion_tokens": 34870,
+  "agent_seconds": 939
+ },
+ {
+  "stack": "s4",
+  "model": "uav",
+  "tasks": 3,
+  "passed": 1,
+  "by_difficulty": {
+   "easy": [
+    1,
+    1
+   ],
+   "medium": [
+    0,
+    1
+   ],
+   "hard": [
+    0,
+    1
+   ]
+  },
+  "timeouts": 0,
+  "harness_errors": 0,
+  "calls": 302,
+  "call_errors": 0,
+  "prompt_tokens": 11421111,
+  "cached_tokens": 0,
+  "completion_tokens": 29196,
+  "agent_seconds": 847
+ },
+ {
+  "stack": "s5",
+  "model": "uav",
+  "tasks": 3,
+  "passed": 0,
+  "by_difficulty": {
+   "easy": [
+    0,
+    1
+   ],
+   "medium": [
+    0,
+    1
+   ],
+   "hard": [
+    0,
+    1
+   ]
+  },
+  "timeouts": 2,
+  "harness_errors": 0,
+  "calls": 474,
+  "call_errors": 0,
+  "prompt_tokens": 15408239,
+  "cached_tokens": 0,
+  "completion_tokens": 46129,
+  "agent_seconds": 1205
+ },
+ {
+  "stack": "s6",
+  "model": "uav",
+  "tasks": 3,
+  "passed": 1,
+  "by_difficulty": {
+   "easy": [
+    1,
+    1
+   ],
+   "medium": [
+    0,
+    1
+   ],
+   "hard": [
+    0,
+    1
+   ]
+  },
+  "timeouts": 2,
+  "harness_errors": 0,
+  "calls": 298,
+  "call_errors": 0,
+  "prompt_tokens": 6963163,
+  "cached_tokens": 0,
+  "completion_tokens": 30551,
+  "agent_seconds": 872
+ },
+ {
+  "stack": "s7",
+  "model": "uav",
+  "tasks": 3,
+  "passed": 0,
+  "by_difficulty": {
+   "easy": [
+    0,
+    1
+   ],
+   "medium": [
+    0,
+    1
+   ],
+   "hard": [
+    0,
+    1
+   ]
+  },
+  "timeouts": 0,
+  "harness_errors": 0,
+  "calls": 23,
+  "call_errors": 0,
+  "prompt_tokens": 615498,
+  "cached_tokens": 0,
+  "completion_tokens": 6350,
+  "agent_seconds": 186
+ }
+]

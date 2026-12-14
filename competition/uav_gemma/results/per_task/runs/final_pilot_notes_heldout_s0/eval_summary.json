@@ -1,0 +1,50 @@
+{
+ "model": "sangramrout/gemma-4-E4B-uav-lora-notes",
+ "base": "google/gemma-4-E4B-it",
+ "adapter": "sangramrout/gemma-4-E4B-uav-lora-notes",
+ "split": "heldout",
+ "seed": 0,
+ "tasks": 24,
+ "passed": 6,
+ "pass_rate": 0.25,
+ "check_rate": 0.2891,
+ "timeouts": 9,
+ "harness_errors": 0,
+ "median_calls": 114,
+ "by_group": {
+  "easy": {
+   "passed": 5,
+   "tasks": 8
+  },
+  "hard": {
+   "passed": 1,
+   "tasks": 8
+  },
+  "medium": {
+   "passed": 0,
+   "tasks": 8
+  },
+  "tier:Easy": {
+   "passed": 2,
+   "tasks": 5
+  },
+  "tier:Extreme": {
+   "passed": 0,
+   "tasks": 3
+  },
+  "tier:Hard": {
+   "passed": 2,
+   "tasks": 6
+  },
+  "tier:Intermediate": {
+   "passed": 2,
+   "tasks": 6
+  },
+  "tier:Moderate": {
+   "passed": 0,
+   "tasks": 4
+  }
+ },
+ "general": null,
+ "minutes": 26.4
+}

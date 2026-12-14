@@ -1,0 +1,47 @@
+{
+ "run": "batch2b",
+ "timeout": 420,
+ "max_prompt_tokens": 64000,
+ "gen": {
+  "per_config": 2,
+  "start": 31,
+  "seed": 12,
+  "tasks": 20
+ },
+ "sessions": "gen",
+ "pool": {
+  "seed": 12,
+  "per_tier": {
+   "easy": 4,
+   "medium": 16,
+   "hard": 18
+  },
+  "tier_scale": {
+   "Easy": 0.75,
+   "Extreme": 0.5
+  },
+  "max_per_template": {
+   "easy": 3,
+   "medium": 8,
+   "hard": 10
+  }
+ },
+ "ladder": [
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "n_stacks": 8,
+   "on": "all"
+  },
+  {
+   "teacher": "MiniMaxAI/MiniMax-M3.1-Flash",
+   "n_stacks": 8,
+   "on": "unsolved"
+  },
+  {
+   "teacher": "zai-org/GLM-5.3-Flash",
+   "n_stacks": 8,
+   "on": "unsolved",
+   "max_tasks": 25
+  }
+ ]
+}

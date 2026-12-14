@@ -1,0 +1,50 @@
+{
+ "model": "google/gemma-4-E4B-it",
+ "base": "google/gemma-4-E4B-it",
+ "adapter": null,
+ "split": "heldout",
+ "seed": 2,
+ "tasks": 108,
+ "passed": 21,
+ "pass_rate": 0.1944,
+ "check_rate": 0.4083,
+ "timeouts": 0,
+ "harness_errors": 0,
+ "median_calls": 10,
+ "by_group": {
+  "easy": {
+   "passed": 18,
+   "tasks": 28
+  },
+  "hard": {
+   "passed": 1,
+   "tasks": 40
+  },
+  "medium": {
+   "passed": 2,
+   "tasks": 40
+  },
+  "tier:Easy": {
+   "passed": 8,
+   "tasks": 22
+  },
+  "tier:Extreme": {
+   "passed": 3,
+   "tasks": 21
+  },
+  "tier:Hard": {
+   "passed": 3,
+   "tasks": 23
+  },
+  "tier:Intermediate": {
+   "passed": 3,
+   "tasks": 19
+  },
+  "tier:Moderate": {
+   "passed": 4,
+   "tasks": 23
+  }
+ },
+ "general": null,
+ "minutes": 12.3
+}

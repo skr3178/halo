@@ -1,0 +1,10 @@
+{"run": "batch1", "timeout": 480,
+ "sessions": "repo:runs/teacher_pilot/sessions",
+ "extra_download": ["runs/teacher_pilot/sessions/*"],
+ "pool": {"seed": 2, "per_tier": {"easy": 3, "medium": 8, "hard": 9},
+          "max_per_template": {"easy": 2, "medium": 4, "hard": 5}},
+ "ladder": [
+  {"teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "n_stacks": 8, "on": "all"},
+  {"teacher": "MiniMaxAI/MiniMax-M3.1-Flash", "n_stacks": 8, "on": "unsolved"},
+  {"teacher": "deepseek-ai/DeepSeek-V4-Pro-0813", "n_stacks": 6, "on": "unsolved", "only_difficulty": ["hard"], "max_tasks": 6}
+ ]}

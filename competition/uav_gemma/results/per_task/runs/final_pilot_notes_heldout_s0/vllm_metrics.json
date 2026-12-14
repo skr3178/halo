@@ -1,0 +1,7 @@
+{
+ "vllm:prefix_cache_queries_total": 59974995.0,
+ "vllm:prefix_cache_hits_total": 59080800.0,
+ "vllm:prompt_tokens_total": 59974995.0,
+ "vllm:generation_tokens_total": 250682.0,
+ "vllm:request_success_total": 1918.0
+}

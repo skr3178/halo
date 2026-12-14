@@ -1,0 +1,47 @@
+{
+ "run": "compare_deepseek_heldout",
+ "timeout": 420,
+ "max_prompt_tokens": 64000,
+ "stacks": [
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tasks": "eval_data/heldout_tasks.json@0/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tasks": "eval_data/heldout_tasks.json@1/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tasks": "eval_data/heldout_tasks.json@2/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tasks": "eval_data/heldout_tasks.json@3/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tasks": "eval_data/heldout_tasks.json@4/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tasks": "eval_data/heldout_tasks.json@5/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tasks": "eval_data/heldout_tasks.json@6/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tasks": "eval_data/heldout_tasks.json@7/8",
+   "sessions": "bench"
+  }
+ ]
+}

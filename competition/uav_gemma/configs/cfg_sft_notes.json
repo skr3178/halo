@@ -1,0 +1,1 @@
+{"name": "sft_notes", "flavor": "h200", "timeout": "75m", "runs": ["batch1", "batch2a", "batch2b", "batch2c"], "max_length": 49152, "max_length_fallbacks": [32768], "epochs": 2, "lr": 0.0001, "lora_r": 16, "lora_alpha": 32, "seed": 0, "eval_steps": 10, "warmup_steps": 4, "build_args": ["--notes", "--note_chars", "400", "--dedup"]}

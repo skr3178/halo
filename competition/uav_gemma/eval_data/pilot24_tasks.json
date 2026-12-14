@@ -1,0 +1,170 @@
+[
+ {
+  "session": "Area_Search_Easy_2_25239af9.json",
+  "task_id": "b67d5c8a",
+  "difficulty": "easy",
+  "template": "Search Task with Photo",
+  "tier": "Easy"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Intermediate_5_09aae7d9.json",
+  "task_id": "ab71c848",
+  "difficulty": "easy",
+  "template": "Simple Altitude Change",
+  "tier": "Intermediate"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Hard_3_76802002.json",
+  "task_id": "913f86e2",
+  "difficulty": "easy",
+  "template": "Simple Rotation Test",
+  "tier": "Hard"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Easy_3_04cd6269.json",
+  "task_id": "528d6d24",
+  "difficulty": "easy",
+  "template": "Complete Flight Cycle Verification",
+  "tier": "Easy"
+ },
+ {
+  "session": "Target_Assignment_Intermediate_5_c5fb45ca.json",
+  "task_id": "6e58aa29",
+  "difficulty": "easy",
+  "template": "Basic Takeoff",
+  "tier": "Intermediate"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Hard_2_c350908c.json",
+  "task_id": "f30cc643",
+  "difficulty": "easy",
+  "template": "Complete Flight Cycle Verification",
+  "tier": "Hard"
+ },
+ {
+  "session": "Area_Search_Hard_1_ef36e27a.json",
+  "task_id": "e59d948d",
+  "difficulty": "easy",
+  "template": "Simple Rotation Test",
+  "tier": "Hard"
+ },
+ {
+  "session": "Area_Search_Moderate_5_a2931e29.json",
+  "task_id": "b198c355",
+  "difficulty": "easy",
+  "template": "Search Task with Photo",
+  "tier": "Moderate"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Moderate_4_c67bc3cd.json",
+  "task_id": "7a707c80",
+  "difficulty": "medium",
+  "template": "Fly Several Waypoints",
+  "tier": "Moderate"
+ },
+ {
+  "session": "Area_Search_Hard_1_ef36e27a.json",
+  "task_id": "1a7d17b5",
+  "difficulty": "medium",
+  "template": "Communication Relay with Messages",
+  "tier": "Hard"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Moderate_3_0567e470.json",
+  "task_id": "508d4837",
+  "difficulty": "medium",
+  "template": "Target Inspection",
+  "tier": "Moderate"
+ },
+ {
+  "session": "Target_Assignment_Intermediate_4_e170cdd8.json",
+  "task_id": "57353029",
+  "difficulty": "medium",
+  "template": "Communication Relay with Messages",
+  "tier": "Intermediate"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Hard_1_cc05a425.json",
+  "task_id": "d523f16a",
+  "difficulty": "medium",
+  "template": "Target Inspection",
+  "tier": "Hard"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Easy_4_14289fc5.json",
+  "task_id": "d10f8cae",
+  "difficulty": "medium",
+  "template": "Multi-Target Reach Verification",
+  "tier": "Easy"
+ },
+ {
+  "session": "Area_Search_Intermediate_1_0f23ff1e.json",
+  "task_id": "60e0835a",
+  "difficulty": "medium",
+  "template": "Communication Relay with Messages",
+  "tier": "Intermediate"
+ },
+ {
+  "session": "Area_Search_Intermediate_3_5b8dd44e.json",
+  "task_id": "e027ee2b",
+  "difficulty": "medium",
+  "template": "Multi-Waypoint Delivery Route",
+  "tier": "Intermediate"
+ },
+ {
+  "session": "Area_Search_Moderate_3_6e1a4ad2.json",
+  "task_id": "253205de",
+  "difficulty": "hard",
+  "template": "Fleet Coordinated Takeoff and Formation (4 Drones)",
+  "tier": "Moderate"
+ },
+ {
+  "session": "Area_Search_Hard_3_d7e7bcd1.json",
+  "task_id": "3fb9e54e",
+  "difficulty": "hard",
+  "template": "Fleet Target Sweep (3 Drones)",
+  "tier": "Hard"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Easy_4_14289fc5.json",
+  "task_id": "315ee29a",
+  "difficulty": "hard",
+  "template": "Complete Area Coverage Search",
+  "tier": "Easy"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Intermediate_4_72ccacd0.json",
+  "task_id": "88dd386e",
+  "difficulty": "hard",
+  "template": "Fleet Target Sweep (5 Drones)",
+  "tier": "Intermediate"
+ },
+ {
+  "session": "Area_Search_Extreme_1_29ec452f.json",
+  "task_id": "b1187e5e",
+  "difficulty": "hard",
+  "template": "Fleet Target Sweep (4 Drones)",
+  "tier": "Extreme"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Extreme_5_ad34350a.json",
+  "task_id": "529c0622",
+  "difficulty": "hard",
+  "template": "Multiple Target Inspection",
+  "tier": "Extreme"
+ },
+ {
+  "session": "Area_Assignment_and_Patrol_Easy_1_fb8971ec.json",
+  "task_id": "7190619b",
+  "difficulty": "hard",
+  "template": "Complex Obstacle Course Navigation",
+  "tier": "Easy"
+ },
+ {
+  "session": "Area_Search_Extreme_5_ccbe2537.json",
+  "task_id": "f586ba29",
+  "difficulty": "hard",
+  "template": "Fleet Coordinated Takeoff and Formation (3 Drones)",
+  "tier": "Extreme"
+ }
+]

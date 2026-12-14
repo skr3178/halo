@@ -1,0 +1,16 @@
+{
+ "run": "probe_task12",
+ "timeout": 300,
+ "stacks": [
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+   "tasks": "tasks_probe12.json",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "deepseek-ai/DeepSeek-V4-Pro-0813",
+   "tasks": "tasks_probe12.json",
+   "sessions": "bench"
+  }
+ ]
+}

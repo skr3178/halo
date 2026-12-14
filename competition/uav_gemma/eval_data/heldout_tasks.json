@@ -1,0 +1,758 @@
+[
+{
+"session": "Area_Search_Intermediate_4_ff4fbc38.json",
+"task_id": "3e9305a6",
+"difficulty": "hard",
+"template": "Fleet Target Sweep (5 Drones)",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Search_Hard_1_ef36e27a.json",
+"task_id": "50dcb2b9",
+"difficulty": "hard",
+"template": "Fleet Target Sweep (4 Drones)",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_4_14289fc5.json",
+"task_id": "315ee29a",
+"difficulty": "hard",
+"template": "Complete Area Coverage Search",
+"tier": "Easy"
+},
+{
+"session": "Area_Assignment_and_Patrol_Extreme_3_3ec31656.json",
+"task_id": "8eea0a7c",
+"difficulty": "easy",
+"template": "Simple Rotation Test",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Intermediate_3_36cbddd1.json",
+"task_id": "c5efbb08",
+"difficulty": "medium",
+"template": "Patrol Mission - Quadrangle",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Search_Extreme_2_9b21081a.json",
+"task_id": "45d7b917",
+"difficulty": "medium",
+"template": "Multi-Waypoint Delivery Route",
+"tier": "Extreme"
+},
+{
+"session": "Area_Search_Easy_4_c8149bec.json",
+"task_id": "b1e2babe",
+"difficulty": "medium",
+"template": "Fly Several Waypoints",
+"tier": "Easy"
+},
+{
+"session": "Target_Assignment_Moderate_2_d23eb117.json",
+"task_id": "1ab825bd",
+"difficulty": "hard",
+"template": "Extreme Flight Marathon Navigation",
+"tier": "Moderate"
+},
+{
+"session": "Area_Search_Easy_2_25239af9.json",
+"task_id": "e7a6e363",
+"difficulty": "hard",
+"template": "Complex Obstacle Course Navigation",
+"tier": "Easy"
+},
+{
+"session": "Target_Assignment_Intermediate_5_c5fb45ca.json",
+"task_id": "6e58aa29",
+"difficulty": "easy",
+"template": "Basic Takeoff",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Intermediate_1_00c63e73.json",
+"task_id": "7d85f556",
+"difficulty": "medium",
+"template": "Extended Distance Flight Test",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Search_Intermediate_3_5b8dd44e.json",
+"task_id": "e027ee2b",
+"difficulty": "medium",
+"template": "Multi-Waypoint Delivery Route",
+"tier": "Intermediate"
+},
+{
+"session": "Target_Assignment_Extreme_4_79b207ff.json",
+"task_id": "27011af0",
+"difficulty": "hard",
+"template": "Target Assignment 70% Progress With 5 Targets",
+"tier": "Extreme"
+},
+{
+"session": "Target_Assignment_Intermediate_4_e170cdd8.json",
+"task_id": "6b4c2fd3",
+"difficulty": "medium",
+"template": "Perimeter Search - 4 Drones",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Search_Extreme_2_9b21081a.json",
+"task_id": "e590196e",
+"difficulty": "hard",
+"template": "Any Drone Two-Target Area Coverage Search",
+"tier": "Extreme"
+},
+{
+"session": "Target_Assignment_Intermediate_4_e170cdd8.json",
+"task_id": "57353029",
+"difficulty": "medium",
+"template": "Communication Relay with Messages",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Search_Hard_2_4fd5a5a4.json",
+"task_id": "7acc9b9b",
+"difficulty": "medium",
+"template": "Multi-Waypoint Delivery Route",
+"tier": "Hard"
+},
+{
+"session": "Target_Assignment_Moderate_4_6702871a.json",
+"task_id": "474515c6",
+"difficulty": "medium",
+"template": "Perimeter Search - 4 Drones",
+"tier": "Moderate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Hard_2_c350908c.json",
+"task_id": "787a0021",
+"difficulty": "hard",
+"template": "Complex Obstacle Course Navigation",
+"tier": "Hard"
+},
+{
+"session": "Area_Search_Easy_1_5aabad33.json",
+"task_id": "7aa5bc18",
+"difficulty": "medium",
+"template": "Obstacle Avoidance Navigation",
+"tier": "Easy"
+},
+{
+"session": "Area_Assignment_and_Patrol_Moderate_1_4e425a5b.json",
+"task_id": "e6abe70b",
+"difficulty": "medium",
+"template": "Obstacle Avoidance Navigation",
+"tier": "Moderate"
+},
+{
+"session": "Target_Assignment_Moderate_2_d23eb117.json",
+"task_id": "5eb30d9c",
+"difficulty": "easy",
+"template": "Quick Checkpoint Visit",
+"tier": "Moderate"
+},
+{
+"session": "Area_Search_Hard_2_4fd5a5a4.json",
+"task_id": "e4669136",
+"difficulty": "hard",
+"template": "Complete Area Coverage Search",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Intermediate_1_00c63e73.json",
+"task_id": "6e981899",
+"difficulty": "medium",
+"template": "Multi-Target Reach Verification",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Intermediate_4_72ccacd0.json",
+"task_id": "88dd386e",
+"difficulty": "hard",
+"template": "Fleet Target Sweep (5 Drones)",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Search_Extreme_3_dc6b1d11.json",
+"task_id": "24aa7bb9",
+"difficulty": "hard",
+"template": "Any Drone Two-Target Area Coverage Search",
+"tier": "Extreme"
+},
+{
+"session": "Area_Search_Hard_1_ef36e27a.json",
+"task_id": "1a7d17b5",
+"difficulty": "medium",
+"template": "Communication Relay with Messages",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Hard_1_cc05a425.json",
+"task_id": "d523f16a",
+"difficulty": "medium",
+"template": "Target Inspection",
+"tier": "Hard"
+},
+{
+"session": "Target_Assignment_Moderate_5_1a9c1abc.json",
+"task_id": "6745fb28",
+"difficulty": "hard",
+"template": "Multiple Target Inspection - Advanced",
+"tier": "Moderate"
+},
+{
+"session": "Target_Assignment_Extreme_1_550aa487.json",
+"task_id": "b74aca62",
+"difficulty": "hard",
+"template": "Target Assignment 70% Progress With 5 Targets",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_1_fb8971ec.json",
+"task_id": "d0ca7e20",
+"difficulty": "easy",
+"template": "Simple Altitude Change",
+"tier": "Easy"
+},
+{
+"session": "Target_Assignment_Moderate_1_35ce64d8.json",
+"task_id": "59b9624d",
+"difficulty": "medium",
+"template": "Delivery to Specific Location",
+"tier": "Moderate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Moderate_4_c67bc3cd.json",
+"task_id": "76f22284",
+"difficulty": "hard",
+"template": "Dual Drone Area Coverage Search",
+"tier": "Moderate"
+},
+{
+"session": "Area_Search_Moderate_5_a2931e29.json",
+"task_id": "b198c355",
+"difficulty": "easy",
+"template": "Search Task with Photo",
+"tier": "Moderate"
+},
+{
+"session": "Area_Search_Moderate_3_6e1a4ad2.json",
+"task_id": "33da4248",
+"difficulty": "medium",
+"template": "Delivery to Specific Location",
+"tier": "Moderate"
+},
+{
+"session": "Area_Search_Moderate_1_6a30689f.json",
+"task_id": "87bd0ad5",
+"difficulty": "hard",
+"template": "Coordinated Search Sweep - 3 Drones",
+"tier": "Moderate"
+},
+{
+"session": "Area_Search_Hard_3_d7e7bcd1.json",
+"task_id": "3fb9e54e",
+"difficulty": "hard",
+"template": "Fleet Target Sweep (3 Drones)",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Extreme_1_228ef1f0.json",
+"task_id": "1645f85b",
+"difficulty": "medium",
+"template": "Triangle Formation - 3 Drones",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_2_90e931b1.json",
+"task_id": "3ecb74d0",
+"difficulty": "easy",
+"template": "Basic Takeoff",
+"tier": "Easy"
+},
+{
+"session": "Area_Search_Hard_1_ef36e27a.json",
+"task_id": "e59d948d",
+"difficulty": "easy",
+"template": "Simple Rotation Test",
+"tier": "Hard"
+},
+{
+"session": "Area_Search_Hard_1_ef36e27a.json",
+"task_id": "205d4c48",
+"difficulty": "hard",
+"template": "Fleet Coordinated Takeoff and Formation (3 Drones)",
+"tier": "Hard"
+},
+{
+"session": "Area_Search_Intermediate_1_0f23ff1e.json",
+"task_id": "60e0835a",
+"difficulty": "medium",
+"template": "Communication Relay with Messages",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Moderate_3_0567e470.json",
+"task_id": "508d4837",
+"difficulty": "medium",
+"template": "Target Inspection",
+"tier": "Moderate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Hard_1_cc05a425.json",
+"task_id": "c432e1b5",
+"difficulty": "medium",
+"template": "Delivery to Specific Location",
+"tier": "Hard"
+},
+{
+"session": "Area_Search_Moderate_1_6a30689f.json",
+"task_id": "74f56253",
+"difficulty": "hard",
+"template": "Flight Marathon Navigation",
+"tier": "Moderate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_1_fb8971ec.json",
+"task_id": "8a550b93",
+"difficulty": "medium",
+"template": "Multi-Target Reach Verification",
+"tier": "Easy"
+},
+{
+"session": "Target_Assignment_Intermediate_5_c5fb45ca.json",
+"task_id": "7610e9e7",
+"difficulty": "medium",
+"template": "Extended Distance Flight Test",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Moderate_1_4e425a5b.json",
+"task_id": "92d173c8",
+"difficulty": "medium",
+"template": "Multi-Waypoint Delivery Route",
+"tier": "Moderate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Extreme_4_640b66d4.json",
+"task_id": "8ca66ec7",
+"difficulty": "medium",
+"template": "Line Formation - 2 Drones",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Extreme_3_3ec31656.json",
+"task_id": "f761c142",
+"difficulty": "medium",
+"template": "Communication Relay with Messages",
+"tier": "Extreme"
+},
+{
+"session": "Area_Search_Easy_3_9ddae16c.json",
+"task_id": "2106aa9c",
+"difficulty": "hard",
+"template": "Dual Flight Marathon Navigation",
+"tier": "Easy"
+},
+{
+"session": "Area_Search_Extreme_5_ccbe2537.json",
+"task_id": "f586ba29",
+"difficulty": "hard",
+"template": "Fleet Coordinated Takeoff and Formation (3 Drones)",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_5_4aa67fd7.json",
+"task_id": "2a04b985",
+"difficulty": "hard",
+"template": "Fleet Coordinated Takeoff and Formation (3 Drones)",
+"tier": "Easy"
+},
+{
+"session": "Area_Search_Easy_1_5aabad33.json",
+"task_id": "0b8a76b6",
+"difficulty": "medium",
+"template": "Line Formation - 2 Drones",
+"tier": "Easy"
+},
+{
+"session": "Area_Assignment_and_Patrol_Moderate_4_c67bc3cd.json",
+"task_id": "7a707c80",
+"difficulty": "medium",
+"template": "Fly Several Waypoints",
+"tier": "Moderate"
+},
+{
+"session": "Area_Search_Easy_4_c8149bec.json",
+"task_id": "24d20ba7",
+"difficulty": "easy",
+"template": "Basic Takeoff",
+"tier": "Easy"
+},
+{
+"session": "Area_Assignment_and_Patrol_Hard_2_c350908c.json",
+"task_id": "805c5cc7",
+"difficulty": "hard",
+"template": "Fleet Target Sweep (4 Drones)",
+"tier": "Hard"
+},
+{
+"session": "Target_Assignment_Hard_2_b3c8ded2.json",
+"task_id": "af66aeaf",
+"difficulty": "medium",
+"template": "Delivery to Specific Location",
+"tier": "Hard"
+},
+{
+"session": "Area_Search_Moderate_3_6e1a4ad2.json",
+"task_id": "253205de",
+"difficulty": "hard",
+"template": "Fleet Coordinated Takeoff and Formation (4 Drones)",
+"tier": "Moderate"
+},
+{
+"session": "Target_Assignment_Moderate_3_dcae50c1.json",
+"task_id": "6eaa35e6",
+"difficulty": "hard",
+"template": "Target Assignment 50% Progress With 3 Targets",
+"tier": "Moderate"
+},
+{
+"session": "Area_Search_Hard_1_ef36e27a.json",
+"task_id": "5d8eab35",
+"difficulty": "easy",
+"template": "Quick Checkpoint Visit",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Extreme_5_ad34350a.json",
+"task_id": "529c0622",
+"difficulty": "hard",
+"template": "Multiple Target Inspection",
+"tier": "Extreme"
+},
+{
+"session": "Target_Assignment_Moderate_3_dcae50c1.json",
+"task_id": "344e2a3b",
+"difficulty": "hard",
+"template": "Coordinated Search Sweep - 3 Drones",
+"tier": "Moderate"
+},
+{
+"session": "Area_Search_Easy_4_c8149bec.json",
+"task_id": "fba74852",
+"difficulty": "hard",
+"template": "Fleet Target Sweep (3 Drones)",
+"tier": "Easy"
+},
+{
+"session": "Area_Assignment_and_Patrol_Extreme_4_640b66d4.json",
+"task_id": "de0e0259",
+"difficulty": "hard",
+"template": "Complete Area Coverage Search",
+"tier": "Extreme"
+},
+{
+"session": "Target_Assignment_Intermediate_1_ae503ad1.json",
+"task_id": "a05feef0",
+"difficulty": "hard",
+"template": "Fleet Target Sweep (3 Drones)",
+"tier": "Intermediate"
+},
+{
+"session": "Target_Assignment_Easy_5_3973d0d6.json",
+"task_id": "fb2c7ba3",
+"difficulty": "medium",
+"template": "Multi-Target Reach Verification",
+"tier": "Easy"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_1_fb8971ec.json",
+"task_id": "7190619b",
+"difficulty": "hard",
+"template": "Complex Obstacle Course Navigation",
+"tier": "Easy"
+},
+{
+"session": "Area_Search_Intermediate_2_6a707f08.json",
+"task_id": "242cd35b",
+"difficulty": "hard",
+"template": "Dual Drone Area Coverage Search",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Search_Extreme_1_29ec452f.json",
+"task_id": "b1187e5e",
+"difficulty": "hard",
+"template": "Fleet Target Sweep (4 Drones)",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Extreme_5_ad34350a.json",
+"task_id": "018d1d05",
+"difficulty": "medium",
+"template": "Triangle Formation - 3 Drones",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Intermediate_5_09aae7d9.json",
+"task_id": "ab71c848",
+"difficulty": "easy",
+"template": "Simple Altitude Change",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_4_14289fc5.json",
+"task_id": "04bb351e",
+"difficulty": "medium",
+"template": "Extended Hover Observation",
+"tier": "Easy"
+},
+{
+"session": "Area_Search_Hard_4_0cec9497.json",
+"task_id": "6cf8f3da",
+"difficulty": "hard",
+"template": "Fleet Coordinated Takeoff and Formation (3 Drones)",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Intermediate_3_36cbddd1.json",
+"task_id": "378690b7",
+"difficulty": "hard",
+"template": "Complete Area Coverage Search",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Hard_1_cc05a425.json",
+"task_id": "e4d92b9b",
+"difficulty": "medium",
+"template": "Obstacle Avoidance Navigation",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Moderate_1_4e425a5b.json",
+"task_id": "234e9cd1",
+"difficulty": "easy",
+"template": "Randomized Loiter with Photo",
+"tier": "Moderate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Moderate_4_c67bc3cd.json",
+"task_id": "792d2ae0",
+"difficulty": "medium",
+"template": "Patrol Mission - Quadrangle",
+"tier": "Moderate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Intermediate_3_36cbddd1.json",
+"task_id": "cb073165",
+"difficulty": "hard",
+"template": "Extreme Flight Marathon Navigation",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Moderate_1_4e425a5b.json",
+"task_id": "f77ca931",
+"difficulty": "easy",
+"template": "Search Task with Photo",
+"tier": "Moderate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Intermediate_1_00c63e73.json",
+"task_id": "3355400f",
+"difficulty": "hard",
+"template": "Complex Obstacle Course Navigation",
+"tier": "Intermediate"
+},
+{
+"session": "Target_Assignment_Easy_1_7f1a1456.json",
+"task_id": "8e94af74",
+"difficulty": "hard",
+"template": "Extreme Flight Marathon Navigation",
+"tier": "Easy"
+},
+{
+"session": "Area_Assignment_and_Patrol_Extreme_4_640b66d4.json",
+"task_id": "2e58d01a",
+"difficulty": "easy",
+"template": "Simple Altitude Change",
+"tier": "Extreme"
+},
+{
+"session": "Target_Assignment_Hard_3_312d24b1.json",
+"task_id": "26ce906c",
+"difficulty": "medium",
+"template": "Obstacle Avoidance Navigation",
+"tier": "Hard"
+},
+{
+"session": "Target_Assignment_Hard_4_ec1f47f4.json",
+"task_id": "3c882837",
+"difficulty": "medium",
+"template": "Fly Several Waypoints",
+"tier": "Hard"
+},
+{
+"session": "Target_Assignment_Intermediate_5_c5fb45ca.json",
+"task_id": "0de0e523",
+"difficulty": "hard",
+"template": "Target Assignment 50% Progress With 3 Targets",
+"tier": "Intermediate"
+},
+{
+"session": "Area_Search_Easy_2_25239af9.json",
+"task_id": "b67d5c8a",
+"difficulty": "easy",
+"template": "Search Task with Photo",
+"tier": "Easy"
+},
+{
+"session": "Target_Assignment_Hard_3_312d24b1.json",
+"task_id": "dd6fa7b0",
+"difficulty": "hard",
+"template": "Target Assignment 50% Progress With 3 Targets",
+"tier": "Hard"
+},
+{
+"session": "Area_Search_Extreme_1_29ec452f.json",
+"task_id": "675bcadd",
+"difficulty": "medium",
+"template": "Triangle Formation - 3 Drones",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_1_fb8971ec.json",
+"task_id": "368b8113",
+"difficulty": "hard",
+"template": "Dual Drone Area Coverage Search",
+"tier": "Easy"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_3_04cd6269.json",
+"task_id": "528d6d24",
+"difficulty": "easy",
+"template": "Complete Flight Cycle Verification",
+"tier": "Easy"
+},
+{
+"session": "Area_Search_Extreme_3_dc6b1d11.json",
+"task_id": "d51602f7",
+"difficulty": "easy",
+"template": "Basic Takeoff",
+"tier": "Extreme"
+},
+{
+"session": "Target_Assignment_Moderate_2_d23eb117.json",
+"task_id": "683aa98f",
+"difficulty": "easy",
+"template": "Simple Altitude Change",
+"tier": "Moderate"
+},
+{
+"session": "Target_Assignment_Extreme_3_9d4d90ca.json",
+"task_id": "95b8b55f",
+"difficulty": "medium",
+"template": "Extended Hover Observation",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_3_04cd6269.json",
+"task_id": "a377d715",
+"difficulty": "medium",
+"template": "Fly Several Waypoints",
+"tier": "Easy"
+},
+{
+"session": "Target_Assignment_Hard_2_b3c8ded2.json",
+"task_id": "60f8e70d",
+"difficulty": "easy",
+"template": "Quick Checkpoint Visit",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Easy_4_14289fc5.json",
+"task_id": "d10f8cae",
+"difficulty": "medium",
+"template": "Multi-Target Reach Verification",
+"tier": "Easy"
+},
+{
+"session": "Area_Search_Hard_2_4fd5a5a4.json",
+"task_id": "add3a8cc",
+"difficulty": "easy",
+"template": "Complete Flight Cycle Verification",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Extreme_1_228ef1f0.json",
+"task_id": "89fc0bee",
+"difficulty": "medium",
+"template": "Patrol Mission - Quadrangle",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Moderate_4_c67bc3cd.json",
+"task_id": "a3e4e384",
+"difficulty": "easy",
+"template": "Simple Rotation Test",
+"tier": "Moderate"
+},
+{
+"session": "Area_Assignment_and_Patrol_Hard_3_76802002.json",
+"task_id": "be2ec3dd",
+"difficulty": "easy",
+"template": "Complete Flight Cycle Verification",
+"tier": "Hard"
+},
+{
+"session": "Area_Search_Extreme_4_793e7745.json",
+"task_id": "e6661177",
+"difficulty": "easy",
+"template": "Randomized Loiter with Photo",
+"tier": "Extreme"
+},
+{
+"session": "Area_Assignment_and_Patrol_Hard_2_c350908c.json",
+"task_id": "f30cc643",
+"difficulty": "easy",
+"template": "Complete Flight Cycle Verification",
+"tier": "Hard"
+},
+{
+"session": "Area_Assignment_and_Patrol_Hard_3_76802002.json",
+"task_id": "913f86e2",
+"difficulty": "easy",
+"template": "Simple Rotation Test",
+"tier": "Hard"
+},
+{
+"session": "Area_Search_Intermediate_2_6a707f08.json",
+"task_id": "87a3c719",
+"difficulty": "easy",
+"template": "Randomized Loiter with Photo",
+"tier": "Intermediate"
+},
+{
+"session": "Target_Assignment_Moderate_4_6702871a.json",
+"task_id": "30170dd7",
+"difficulty": "easy",
+"template": "Quick Checkpoint Visit",
+"tier": "Moderate"
+},
+{
+"session": "Target_Assignment_Easy_4_597d7169.json",
+"task_id": "e15853c2",
+"difficulty": "easy",
+"template": "Randomized Loiter with Photo",
+"tier": "Easy"
+},
+{
+"session": "Area_Search_Extreme_2_9b21081a.json",
+"task_id": "79e5b257",
+"difficulty": "easy",
+"template": "Search Task with Photo",
+"tier": "Extreme"
+}
+]

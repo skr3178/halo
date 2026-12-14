@@ -1,0 +1,67 @@
+{
+ "run": "final_pilot_notes_heldout_s0",
+ "timeout": 420,
+ "seed": 0,
+ "vllm": {
+  "model": "google/gemma-4-E4B-it",
+  "max_len": 65536,
+  "max_num_seqs": 16,
+  "args": [
+   "--tool-call-parser",
+   "gemma4"
+  ],
+  "max_lora_rank": 16,
+  "adapters": {
+   "uav": "sangramrout/gemma-4-E4B-uav-lora-notes"
+  }
+ },
+ "eval_command": {
+  "model": "sangramrout/gemma-4-E4B-uav-lora-notes",
+  "base": "google/gemma-4-E4B-it",
+  "adapter": "sangramrout/gemma-4-E4B-uav-lora-notes",
+  "split": "heldout",
+  "seed": 0
+ },
+ "stacks": [
+  {
+   "teacher": "uav",
+   "tasks": "eval_data/pilot24_tasks.json@0/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "uav",
+   "tasks": "eval_data/pilot24_tasks.json@1/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "uav",
+   "tasks": "eval_data/pilot24_tasks.json@2/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "uav",
+   "tasks": "eval_data/pilot24_tasks.json@3/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "uav",
+   "tasks": "eval_data/pilot24_tasks.json@4/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "uav",
+   "tasks": "eval_data/pilot24_tasks.json@5/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "uav",
+   "tasks": "eval_data/pilot24_tasks.json@6/8",
+   "sessions": "bench"
+  },
+  {
+   "teacher": "uav",
+   "tasks": "eval_data/pilot24_tasks.json@7/8",
+   "sessions": "bench"
+  }
+ ]
+}

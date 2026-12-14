@@ -1,0 +1,7 @@
+{"run": "teacher_pilot", "timeout": 300,
+ "gen": {"per_config": 1, "start": 11, "seed": 1},
+ "stacks": [
+  {"teacher": "deepseek-ai/DeepSeek-V4.1-Flash-1017", "tasks": "tasks_pilot.json", "sessions": "bench"},
+  {"teacher": "zai-org/GLM-5.3-Flash", "tasks": "tasks_pilot.json", "sessions": "bench"},
+  {"teacher": "MiniMaxAI/MiniMax-M3.1-Flash", "tasks": "tasks_pilot.json", "sessions": "bench"},
+  {"teacher": "openai/gpt-oss-120b", "tasks": "tasks_pilot.json", "sessions": "bench"}]}
