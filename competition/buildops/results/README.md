@@ -133,3 +133,16 @@ greedy decoding for them, or several samples per day.
 
 Final seeds 1 and 2 gave identical plans on all 193 days, as did base seeds 1 and 2; seed 0 differed slightly on most
 days. Wall time per run ~10 min (vLLM start-up 1-3 min, generation and simulation ~6-7 min).
+
+## Clean-checkout rerun on H100 (14 Dec 2026): three runs per side, the manifest's headline
+
+`final_eval/h100/`: the same procedure as above (git archive of commit ac2c0f92, Halo's vLLM image, the manifest's
+`eval_command.py`, model pulled from the hub), on one H100 per run (buildops/modal_repro.py with REPRO_GPU=H100).
+
+| Model | Seed 0 | Seed 1 | Seed 2 | Mean | Unsafe |
+|---|---|---|---|---|---|
+| Final | +26.78% | +26.78% | +26.78% | **+26.78%** | 0 / 0 / 0 |
+| Base | -2.44% | -2.44% | -2.44% | **-2.44%** | 3 / 3 / 3 days |
+
+On H100 the three runs of each model chose the same plan on all 193 days (only the raw reply text differs on some
+days for the final model). Wall time per run 4-8 min, vLLM start-up (2-3 min) and model download included.

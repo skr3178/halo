@@ -23,18 +23,19 @@ blend with the base model, which keeps general skills near the base. Code: `comp
 ## Result
 
 Mean daily savings vs the building's default plan on the test set (193 building-days, 18 buildings never seen in
-training): base model -2.5%, ours 26.6%, means of 3 runs, with no unsafe day. Conditions: greedy (temperature 0, top_p 1),
+training): base model -2.44%, ours +26.78%, 3 runs per side on one H100, with no unsafe day for ours. Conditions: greedy (temperature 0, top_p 1),
 reasoning off, one request at a time, vLLM prefix caching off, merged weights, Halo's vLLM image
-vllm-0.32.0-1.3.0. Pre-registered sets, run once after the model was chosen on dev: fresh buildings +30.5% (base
+vllm-0.32.0-1.3.0. Pre-registered sets, run once on L40S after the model was chosen on dev: fresh buildings +30.5% (base
 -1.2%), unseen climate +24.0% (base -2.2%). Every run, with confidence intervals: `competition/buildops/results/`.
 
 Large-model baselines on Baseten Model APIs, same prompt and test days, reasoning on: NVIDIA Nemotron 3.5 Super 120B
 +14.1% and Nemotron 3 Ultra 550B +10.6%, each with 17-18% unsafe days, against +26.9% and 0% for our model on the
 same run (`competition/buildops/results/baseten_baselines/`).
 
-Greedy decoding is not always bit-repeatable: of the three runs of our model, two gave identical plans (+26.45%) and
-one differed slightly on most days (+26.9%). Base runs: -2.66%, -2.38%, -2.38%. Two runs per side came from a clean
-checkout of this commit with the model pulled from the hub: ~10 min per run on one L40S, vLLM start-up included.
+On H100 (14 Dec) all three runs per side came from a clean checkout of this commit with the model pulled from the
+hub and gave the same plans on all 193 days; 4-8 min per run, vLLM start-up included (`results/final_eval/h100/`).
+The earlier runs on L40S (9 Dec) were not bit-repeatable: ours +26.90%, +26.45%, +26.45% (mean +26.6%), base -2.66%,
+-2.38%, -2.38% (mean -2.5%).
 
 ## How to reproduce
 
@@ -42,7 +43,7 @@ checkout of this commit with the model pulled from the hub: ~10 min per run on o
 python3 competition/buildops/eval_command.py --model sangramrout/Nemotron-3-Nano-4B-BuildOps --seed 0
 ```
 
-One GPU (we measured on an L40S, ~10 min per run), in Halo's vLLM image; the command starts vLLM itself (or uses `VLLM_SERVER_URL`). Run it with
+One GPU (we measured on an H100, 4-8 min per run; earlier on an L40S, ~10 min), in Halo's vLLM image; the command starts vLLM itself (or uses `VLLM_SERVER_URL`). Run it with
 `--model nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` for the base. Training, from the published data:
 `bash competition/buildops/final_recipe.sh` in Halo's image (SFT, merge, SMPO, merge, blend; seed 0; one GPU).
 Model: https://huggingface.co/sangramrout/Nemotron-3-Nano-4B-BuildOps. Training data:
