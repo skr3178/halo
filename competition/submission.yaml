@@ -118,7 +118,7 @@ finetune:
   dataset: "sangramrout/gpt-oss-20b-Halo-BandGap-data"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/matbench_bandgap/scripts/build_v2.py"      # path of the code that generated it
   generated_with: ["Nebius Token Factory: openai/gpt-oss-120b", "vLLM on Brev H100: unsloth/gpt-oss-20b-BF16"]    # models that generated the data, each as "<service>: <model>"
-  eval_command: "python3 competition/matbench_bandgap/scripts/eval_command.py --model sangramrout/gpt-oss-20b-Halo-BandGap --seed 0"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_command: "python3 competition/matbench_bandgap/scripts/eval_command.py --model <model> --seed <seed>"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "competition/matbench_bandgap/eval_data"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: "https://x.com/skr3178/status/2131098365740081189"              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -158,7 +158,7 @@ final_review: true
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: ["competition/matbench_bandgap/trajectories.tar.gz"]
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on: ["Matbench v0.1 (Dunn et al. 2020; MIT): matbench_expt_gap, matbench_expt_is_metal, matbench_glass, matbench_steels, https://matbench.materialsproject.org", "Dong & Cole (2022) text-mined experimental band gaps, figshare 14079863 (data MIT; paper CC BY 4.0)", "Materials Project computed band gaps (CC BY 4.0), https://materialsproject.org", "Alexandria computed band gaps, Schmidt et al. (CC BY 4.0)", "SNUMAT computed band gaps, Kim et al. 2020, figshare 35001967 (CC BY 4.0)", "JARVIS-DFT computed band gaps (NIST), figshare 6815699 (CC BY 4.0)", "HuggingFaceH4/ultrachat_200k prompts for general replay (MIT)", "GSM8K (MIT) and IFEval (Apache 2.0) for the general-skills check only"]       # anyone else's published work you reused. You only get credit for what you add on top.
 writeup: "https://huggingface.co/spaces/sangramrout/gpt-oss-20b-bandgap-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to

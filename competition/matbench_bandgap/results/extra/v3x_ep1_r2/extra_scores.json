@@ -1,0 +1,15 @@
+{
+ "glass": {
+  "n": 1136,
+  "no_logprobs": 0,
+  "unparsed": 0,
+  "rocauc": 0.9394,
+  "bacc_at_0.5": 0.8364,
+  "positive_rate": 0.71
+ },
+ "steels": {
+  "n": 63,
+  "unparsed": 0,
+  "mae": 114.9
+ }
+}
